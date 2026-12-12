@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#010205">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <title>星河凝翠 · 圣夜繁花 — Evergreen & Blossom Master</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -3742,8 +3743,8 @@ window.addEventListener('error', function (e) {
   let finished = false;
   let endedAtMs = 0;
 
-  // 手机端从 11.2s 起播：约 1 秒后就进入圣诞树凝实阶段，避免开场十几秒几乎全黑
-  const START_T = LOW ? 11.2 : 0.0;
+  // 起播点保持 0：完整播放开场星尘动画（圣诞树在 12.1s 才开始凝实）
+  const START_T = 0.0;
   // 调试：?t=16.5 可定格查看指定秒数的画面
   const T_FIX = parseFloat(QS.get('t'));
 
