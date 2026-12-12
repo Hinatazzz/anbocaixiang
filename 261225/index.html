@@ -70,9 +70,9 @@
   }
   #playCtrl:hover { background: rgba(255, 214, 120, 0.18); border-color: #ffe08a; transform: translateY(-1px); }
   /* —— 竖屏 / 手机适配 —— */
-  body.portrait .title-block { left: 0; right: 0; top: 112px; text-align: center; padding: 0 20px; }
-  body.portrait .headline-line { font-size: 60px; }
-  body.portrait .eyebrow { font-size: 13px; letter-spacing: 0.3em; margin-bottom: 16px; }
+  body.portrait .title-block { left: 0; right: 0; top: 76px; text-align: center; padding: 0 20px; }
+  body.portrait .headline-line { font-size: 54px; }
+  body.portrait .eyebrow { font-size: 12px; letter-spacing: 0.3em; margin-bottom: 12px; }
   body.portrait .rule { margin: 22px auto 20px; }
   body.portrait .sub { font-size: 19px; letter-spacing: 0.26em; }
   body.portrait .tag-bottom { left: 0; right: 0; bottom: 52px; text-align: center; font-size: 11px; letter-spacing: 0.18em; padding: 0 14px; }
@@ -115,17 +115,19 @@ window.addEventListener('error', function (e) {
 
 (function() {
   const canvas = document.getElementById('gl');
-  const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' });
-  if (!gl) { showFatal('当前浏览器不支持 WebGL2', '请换用新版 Chrome / Safari / Edge 再打开。'); return; }
-
-  // —— 设备分级：手机端关闭 1.5x 超采样，降低填充率与显存占用 ——
+  // —— 设备分级：手机端关闭 1.5x 超采样、减少点云、关闭绘制缓冲保留 ——
   const UA = navigator.userAgent || '';
   const QS = new URLSearchParams(location.search);
   const qForce = QS.get('q');
   const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   const isPhone = /Android|iPhone|iPod|Mobile|HarmonyOS|MicroMessenger/i.test(UA) ||
                   (coarse && Math.min(screen.width, screen.height) < 820);
-  const LOW = qForce === 'low' ? true : (qForce === 'high' ? false : isPhone);
+  const QMIN = qForce === 'min';                 // ?q=min：最低档兜底
+  const LOW = (qForce === 'low' || QMIN) ? true : (qForce === 'high' ? false : isPhone);
+  const POINT_SCALE = LOW ? 1.18 : 1.0;   // 粒子减半后略微放大点径做补偿
+
+  const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: !LOW, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) { showFatal('当前浏览器不支持 WebGL2', '请换用新版 Chrome / Safari / Edge 再打开。'); return; }
 
   // 画布宽高比跟随视口：竖屏时整屏铺满，不再上下留黑边
   const vw0 = Math.max(1, window.innerWidth || 1920);
@@ -2610,6 +2612,27 @@ window.addEventListener('error', function (e) {
   }
 
   const count = positions.length / 3;
+
+  // 打乱粒子顺序：加法混合与绘制顺序无关，打乱后任意前缀都是均匀子集，
+  // 于是可以按设备性能动态减少绘制数量（手机端默认只画一部分）
+  (function shuffleCloud() {
+    const rs = mulberry32(20261225 ^ 0x5bd1e995);   // 独立随机源，不影响其它几何体
+    for (let i = count - 1; i > 0; i--) {
+      const j = Math.floor(rs() * (i + 1));
+      if (i === j) continue;
+      for (let k = 0; k < 3; k++) {
+        let t = positions[i * 3 + k]; positions[i * 3 + k] = positions[j * 3 + k]; positions[j * 3 + k] = t;
+        t = colors[i * 3 + k]; colors[i * 3 + k] = colors[j * 3 + k]; colors[j * 3 + k] = t;
+      }
+      for (let k = 0; k < 4; k++) {
+        const t = metas[i * 4 + k]; metas[i * 4 + k] = metas[j * 4 + k]; metas[j * 4 + k] = t;
+      }
+    }
+  })();
+
+  let cloudQ = QMIN ? 0.25 : (LOW ? 0.45 : 1.0);                   // 点云绘制比例
+  const cloudDraw = () => Math.max(30000, Math.floor(count * cloudQ));
+
   const pVAO = gl.createVertexArray();
   gl.bindVertexArray(pVAO);
   function bindAttr(loc, data, size) {
@@ -3626,12 +3649,12 @@ window.addEventListener('error', function (e) {
       gl.bindVertexArray(pVAO);
       gl.uniformMatrix4fv(uLoc(partProg, 'uVP'), false, vp);
       gl.uniform1f(uLoc(partProg, 'uTime'), t);
-      gl.uniform1f(uLoc(partProg, 'uHeight'), SH);
+      gl.uniform1f(uLoc(partProg, 'uHeight'), SH * POINT_SCALE);
       gl.uniform1f(uLoc(partProg, 'uBeatPulse'), beatPulse);
       gl.uniform1f(uLoc(partProg, 'uReflect'), -1.0);
       gl.uniform1f(uLoc(partProg, 'uMorphWave'), morphWave);
       gl.uniform1f(uLoc(partProg, 'uBloomR'), bloomR);
-      gl.drawArrays(gl.POINTS, 0, count);
+      gl.drawArrays(gl.POINTS, 0, cloudDraw());
     }
 
     // 1B. MAIN UPRIGHT PHYSICAL REAL GREEN CHRISTMAS TREE + 5,200 3D CRYSTAL-SILK CHALICE FLOWERS!
@@ -3669,7 +3692,7 @@ window.addEventListener('error', function (e) {
       gl.bindVertexArray(flowerSparkVAO);
       gl.uniformMatrix4fv(uLoc(flowerSparkProg, 'uVP'), false, vp);
       gl.uniform1f(uLoc(flowerSparkProg, 'uTime'), t);
-      gl.uniform1f(uLoc(flowerSparkProg, 'uHeight'), SH);
+      gl.uniform1f(uLoc(flowerSparkProg, 'uHeight'), SH * POINT_SCALE);
       gl.uniform1f(uLoc(flowerSparkProg, 'uBeatPulse'), beatPulse);
       gl.uniform1f(uLoc(flowerSparkProg, 'uMorphWave'), morphWave);
       gl.uniform1f(uLoc(flowerSparkProg, 'uBloomR'), bloomR);
@@ -3679,12 +3702,12 @@ window.addEventListener('error', function (e) {
     gl.bindVertexArray(pVAO);
     gl.uniformMatrix4fv(uLoc(partProg, 'uVP'), false, vp);
     gl.uniform1f(uLoc(partProg, 'uTime'), t);
-    gl.uniform1f(uLoc(partProg, 'uHeight'), SH);
+    gl.uniform1f(uLoc(partProg, 'uHeight'), SH * POINT_SCALE);
     gl.uniform1f(uLoc(partProg, 'uBeatPulse'), beatPulse);
     gl.uniform1f(uLoc(partProg, 'uReflect'), 1.0);
     gl.uniform1f(uLoc(partProg, 'uMorphWave'), morphWave);
     gl.uniform1f(uLoc(partProg, 'uBloomR'), bloomR);
-    gl.drawArrays(gl.POINTS, 0, count);
+    gl.drawArrays(gl.POINTS, 0, cloudDraw());
     gl.depthMask(true);
     gl.disable(gl.DEPTH_TEST);
 
@@ -3792,19 +3815,23 @@ window.addEventListener('error', function (e) {
     }
   }
 
-  // 帧率过低时自动降低内部渲染分辨率（最多两次）
-  let pfAcc = 0, pfN = 0, pfLast = 0, pfDown = 0, pfSkip = 40;
+  // 帧率过低时自动降档：先减点云绘制数量，再降内部渲染分辨率
+  let pfAcc = 0, pfN = 0, pfLast = 0, pfDown = 0, pfSkip = 20;
   function perfGuard(now) {
     if (pfSkip > 0) { pfSkip--; pfLast = now; return; }   // 跳过着色器编译阶段
     if (pfLast) { pfAcc += (now - pfLast); pfN++; }
     pfLast = now;
-    if (pfN < 45) return;
+    if (pfN < 25) return;
     const avg = pfAcc / pfN; pfAcc = 0; pfN = 0;
-    if (avg > 50 && pfDown < 2 && SW > 420) {
+    if (avg > 42 && pfDown < 4) {
       pfDown++;
-      SW = Math.max(320, Math.round(SW * 0.62));
-      SH = Math.max(320, Math.round(SH * 0.62));
-      allocTargets();
+      if (cloudQ > 0.22) {
+        cloudQ = Math.max(0.22, cloudQ * 0.72);
+      } else if (SW > 420) {
+        SW = Math.max(320, Math.round(SW * 0.7));
+        SH = Math.max(320, Math.round(SH * 0.7));
+        allocTargets();
+      }
     }
   }
 
