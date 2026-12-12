@@ -115,25 +115,13 @@ window.addEventListener('error', function (e) {
 
 (function() {
   const canvas = document.getElementById('gl');
-  // —— 设备分级：手机端关闭 1.5x 超采样、减少点云、关闭绘制缓冲保留 ——
+  // —— 画质：所有设备统一走原画质（100% 粒子 + 1.5x 超采样），不再按机型分级 ——
   const UA = navigator.userAgent || '';
   const QS = new URLSearchParams(location.search);
   const qForce = QS.get('q');
-  const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-  const isPhone = /Android|iPhone|iPod|Mobile|HarmonyOS|MicroMessenger/i.test(UA) ||
-                  (coarse && Math.min(screen.width, screen.height) < 820);
-  const QMIN = qForce === 'min';                 // ?q=min：最低档兜底
-  // iOS 的 UA 不含机型名，按屏幕尺寸判定：iPhone 14 Pro 及以后（长边 ≥ 852 CSS 像素、3 倍屏）
-  // 默认走原画质；更老的 iPhone 和安卓机仍走手机档。性能不够时帧率守护会自动降档兜底。
-  const strongPhone = /iPhone/i.test(UA) &&
-                      Math.max(screen.width || 0, screen.height || 0) >= 852 &&
-                      (window.devicePixelRatio || 1) >= 3;
-  let LOW;
-  if (qForce === 'low' || QMIN) LOW = true;
-  else if (qForce === 'high') LOW = false;
-  else if (isPhone) LOW = !strongPhone;
-  else LOW = false;
-  const POINT_SCALE = LOW ? 1.18 : 1.0;   // 粒子减半后略微放大点径做补偿
+  const QMIN = qForce === 'min';                  // 仅手动兜底时才会启用低档
+  const LOW = (qForce === 'low' || QMIN);         // 默认 false = 全画质
+  const POINT_SCALE = LOW ? 1.18 : 1.0;
 
   const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: !LOW, alpha: false, powerPreference: 'high-performance' });
   if (!gl) { showFatal('当前浏览器不支持 WebGL2', '请换用新版 Chrome / Safari / Edge 再打开。'); return; }
@@ -3824,26 +3812,6 @@ window.addEventListener('error', function (e) {
     }
   }
 
-  // 帧率过低时自动降档：先减点云绘制数量，再降内部渲染分辨率
-  let pfAcc = 0, pfN = 0, pfLast = 0, pfDown = 0, pfSkip = 20;
-  function perfGuard(now) {
-    if (pfSkip > 0) { pfSkip--; pfLast = now; return; }   // 跳过着色器编译阶段
-    if (pfLast) { pfAcc += (now - pfLast); pfN++; }
-    pfLast = now;
-    if (pfN < 25) return;
-    const avg = pfAcc / pfN; pfAcc = 0; pfN = 0;
-    if (avg > 42 && pfDown < 4) {
-      pfDown++;
-      if (cloudQ > 0.22) {
-        cloudQ = Math.max(0.22, cloudQ * 0.72);
-      } else if (SW > 420) {
-        SW = Math.max(320, Math.round(SW * 0.7));
-        SH = Math.max(320, Math.round(SH * 0.7));
-        allocTargets();
-      }
-    }
-  }
-
   function tick(now) {
     let t;
     if (useAudio) {
@@ -3859,7 +3827,6 @@ window.addEventListener('error', function (e) {
     }
     window.render(t);
     window.__ok = true;
-    perfGuard(now);
     requestAnimationFrame(tick);
   }
 
