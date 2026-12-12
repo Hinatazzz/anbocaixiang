@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#010205">
 <title>星河凝翠 · 圣夜繁花 — Evergreen & Blossom Master</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -66,6 +68,18 @@
     transition: all 0.25s ease;
   }
   #playCtrl:hover { background: rgba(255, 214, 120, 0.18); border-color: #ffe08a; transform: translateY(-1px); }
+  /* —— 竖屏 / 手机适配 —— */
+  body.portrait .title-block { left: 0; right: 0; top: 112px; text-align: center; padding: 0 20px; }
+  body.portrait .headline-line { font-size: 60px; }
+  body.portrait .eyebrow { font-size: 13px; letter-spacing: 0.3em; margin-bottom: 16px; }
+  body.portrait .rule { margin: 22px auto 20px; }
+  body.portrait .sub { font-size: 19px; letter-spacing: 0.26em; }
+  body.portrait .tag-bottom { left: 0; right: 0; bottom: 52px; text-align: center; font-size: 11px; letter-spacing: 0.18em; padding: 0 14px; }
+  body.portrait #playCtrl { right: 12px; bottom: 16px; font-size: 12px; padding: 8px 14px; letter-spacing: 0.04em; }
+  #fatal { position: fixed; inset: 0; z-index: 999; display: none; align-items: center; justify-content: center;
+           padding: 28px; text-align: center; color: #ffe8a8; background: #010205;
+           font: 15px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #fatal b { display: block; font-size: 18px; margin-bottom: 10px; color: #fff; }
 </style>
 </head>
 <body>
@@ -87,15 +101,58 @@
 <script>
 window.ready = false;
 
+// 出错时给出可读提示，而不是留下一片黑屏
+function showFatal(title, detail) {
+  var el = document.getElementById('fatal');
+  if (!el) return;
+  el.innerHTML = '<div><b>' + title + '</b>' + (detail || '') + '</div>';
+  el.style.display = 'flex';
+}
+window.addEventListener('error', function (e) {
+  if (!window.__ok) showFatal('页面初始化失败', String((e && (e.message || e.error)) || '').slice(0, 240));
+});
+
 (function() {
   const canvas = document.getElementById('gl');
-  const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, alpha: false });
-  if (!gl) { document.body.innerHTML = '<h1 style="color:#fff">WebGL2 required</h1>'; return; }
+  const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) { showFatal('当前浏览器不支持 WebGL2', '请换用新版 Chrome / Safari / Edge 再打开。'); return; }
 
-  // Output 1920x1080, Internal 1.5x Supersampled HDR Rendering (2880x1620) for razor-sharp master quality!
-  const W = 1920, H = 1080;
-  const SW = 2880, SH = 1620;
+  // —— 设备分级：手机端关闭 1.5x 超采样，降低填充率与显存占用 ——
+  const UA = navigator.userAgent || '';
+  const QS = new URLSearchParams(location.search);
+  const qForce = QS.get('q');
+  const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const isPhone = /Android|iPhone|iPod|Mobile|HarmonyOS|MicroMessenger/i.test(UA) ||
+                  (coarse && Math.min(screen.width, screen.height) < 820);
+  const LOW = qForce === 'low' ? true : (qForce === 'high' ? false : isPhone);
+
+  // 画布宽高比跟随视口：竖屏时整屏铺满，不再上下留黑边
+  const vw0 = Math.max(1, window.innerWidth || 1920);
+  const vh0 = Math.max(1, window.innerHeight || 1080);
+  const aspect0 = Math.max(0.40, Math.min(2.60, vw0 / vh0));
+  const DH = 1080;                       // 设计高度（CSS 舞台高度）
+  const DW = Math.round(DH * aspect0);   // 设计宽度
+  const W = DW, H = DH;                  // 画布后备缓冲
+  const SS = LOW ? 1.0 : 1.5;            // 超采样倍率
+  let SW = Math.round(W * SS), SH = Math.round(H * SS);
   canvas.width = W; canvas.height = H;
+  if (DW < DH) document.body.classList.add('portrait');
+
+  // 上下文丢失（手机显存被回收）时自动重载，而不是留下一片黑屏
+  canvas.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault();
+    showFatal('图形上下文丢失', '手机显存不足或被系统回收，正在尝试重新载入…');
+    var n = 0;
+    try { n = Number(sessionStorage.getItem('ctxReload') || 0); } catch (err) {}
+    setTimeout(function () {
+      if (n < 2) {
+        try { sessionStorage.setItem('ctxReload', String(n + 1)); } catch (err) { showFatal('无法继续渲染', '请刷新页面重试。'); return; }
+        location.reload();
+      } else {
+        showFatal('无法继续渲染', '请关闭部分后台应用后刷新，或在地址末尾加 ?q=low 再试。');
+      }
+    }, 1200);
+  }, false);
 
   // Deterministic PRNG
   function mulberry32(a) {
@@ -141,7 +198,7 @@ window.ready = false;
   }
 
   // Linear HDR 16F FBOs (1.5x Supersampled Scene FBO!)
-  const hasFloat = !!gl.getExtension('EXT_color_buffer_float');
+  const hasFloat = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   const texInternal = hasFloat ? gl.RGBA16F : gl.RGBA8;
   const texType = hasFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
   function createFBO(w, h, withDepth = false) {
@@ -164,13 +221,17 @@ window.ready = false;
     return { fb, tex, w, h };
   }
 
-  const sceneFBO = createFBO(SW, SH, true);
-  const bloomA = createFBO(W >> 1, H >> 1);
-  const bloomB = createFBO(W >> 1, H >> 1);
-  const bloomC = createFBO(W >> 2, H >> 2);
-  const bloomD = createFBO(W >> 2, H >> 2);
-  const flareA = createFBO(W >> 2, H >> 2);
-  const flareB = createFBO(W >> 2, H >> 2);
+  let sceneFBO, bloomA, bloomB, bloomC, bloomD, flareA, flareB;
+  function allocTargets() {
+    sceneFBO = createFBO(SW, SH, true);
+    bloomA = createFBO(W >> 1, H >> 1);
+    bloomB = createFBO(W >> 1, H >> 1);
+    bloomC = createFBO(W >> 2, H >> 2);
+    bloomD = createFBO(W >> 2, H >> 2);
+    flareA = createFBO(W >> 2, H >> 2);
+    flareB = createFBO(W >> 2, H >> 2);
+  }
+  allocTargets();
 
   const quadVAO = gl.createVertexArray();
   gl.bindVertexArray(quadVAO);
@@ -3479,7 +3540,11 @@ window.ready = false;
 
   window.render = function(t) {
     const cam = getCamera(t);
-    const vp = mulMat(perspective(cam.fov * Math.PI / 180, W / H, 0.1, 140), lookAt(cam.eye, cam.center, cam.up));
+    // 竖屏横向视野会变窄，按宽高比把镜头拉远，保证整棵树都在画面里
+    const fovRad = cam.fov * Math.PI / 180;
+    const zoomOut = (W / H) < 1.0 ? Math.min(2.1, 1.0 / (W / H)) * 0.92 : 1.0;
+    const fovEff = 2.0 * Math.atan(Math.tan(fovRad / 2.0) * zoomOut);
+    const vp = mulMat(perspective(fovEff, W / H, 0.1, 140), lookAt(cam.eye, cam.center, cam.up));
 
     // Exact 117.2 BPM beat pulse matching Snigellin - Sakura Tears (0.512s/beat, silent breath 6.3-7.98s, huge Drop @ 8.0s!)
     const beatFrac = (t / 0.512) % 1.0;
@@ -3651,11 +3716,24 @@ window.ready = false;
 
   function fitStage() {
     const st = document.getElementById('stage');
-    const sc = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    st.style.width = DW + 'px';
+    st.style.height = DH + 'px';
+    const sc = Math.min(window.innerWidth / DW, window.innerHeight / DH);
     st.style.transform = `scale(${sc})`;
   }
   window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', fitStage);
   fitStage();
+
+  // 旋转屏幕导致宽高比大幅变化时重载，重新分配渲染目标
+  let reloadTimer = 0;
+  window.addEventListener('resize', function () {
+    const a = Math.max(0.40, Math.min(2.60, window.innerWidth / Math.max(1, window.innerHeight)));
+    if (Math.abs(a - aspect0) / aspect0 > 0.25) {
+      clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(function () { location.reload(); }, 400);
+    }
+  });
 
   const bgm = document.getElementById('bgm');
   const btn = document.getElementById('playCtrl');
@@ -3664,8 +3742,13 @@ window.ready = false;
   let finished = false;
   let endedAtMs = 0;
 
+  // 手机端从 11.2s 起播：约 1 秒后就进入圣诞树凝实阶段，避免开场十几秒几乎全黑
+  const START_T = LOW ? 11.2 : 0.0;
+  // 调试：?t=16.5 可定格查看指定秒数的画面
+  const T_FIX = parseFloat(QS.get('t'));
+
   function startWithAudio() {
-    bgm.currentTime = 0;
+    bgm.currentTime = START_T;
     bgm.play().then(() => {
       useAudio = true;
       finished = false;
@@ -3696,7 +3779,7 @@ window.ready = false;
 
   // 直接尝试自动播放：浏览器允许时（用户已授权 / 站点互动分高）打开即有声音
   function tryAutoplay() {
-    try { bgm.currentTime = 0; } catch (e) {}
+    try { bgm.currentTime = START_T; } catch (e) {}
     const p = bgm.play();
     if (p && p.then) {
       p.then(function () {
@@ -3705,6 +3788,22 @@ window.ready = false;
         btn.textContent = '↻ 重播 (声画同步)';
         btn.style.opacity = '.30';
       }).catch(function () { /* 被浏览器拦截，等首次交互 */ });
+    }
+  }
+
+  // 帧率过低时自动降低内部渲染分辨率（最多两次）
+  let pfAcc = 0, pfN = 0, pfLast = 0, pfDown = 0, pfSkip = 40;
+  function perfGuard(now) {
+    if (pfSkip > 0) { pfSkip--; pfLast = now; return; }   // 跳过着色器编译阶段
+    if (pfLast) { pfAcc += (now - pfLast); pfN++; }
+    pfLast = now;
+    if (pfN < 45) return;
+    const avg = pfAcc / pfN; pfAcc = 0; pfN = 0;
+    if (avg > 50 && pfDown < 2 && SW > 420) {
+      pfDown++;
+      SW = Math.max(320, Math.round(SW * 0.62));
+      SH = Math.max(320, Math.round(SH * 0.62));
+      allocTargets();
     }
   }
 
@@ -3719,9 +3818,11 @@ window.ready = false;
         t = Math.min(18.0, bgm.currentTime);
       }
     } else {
-      t = ((now - startMs) / 1000.0) % 22.0;
+      t = Number.isFinite(T_FIX) ? T_FIX : (START_T + (now - startMs) / 1000.0) % 22.0;
     }
     window.render(t);
+    window.__ok = true;
+    perfGuard(now);
     requestAnimationFrame(tick);
   }
 
@@ -3733,5 +3834,6 @@ window.ready = false;
   });
 })();
 </script>
+<div id="fatal"></div>
 </body>
 </html>
