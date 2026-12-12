@@ -3677,9 +3677,36 @@ window.ready = false;
     });
   }
   btn.addEventListener('click', startWithAudio);
+
+  // 是否已由第一次交互触发过播放（避免重复重置音轨）
+  let firstGesture = false;
+
   document.getElementById('stage').addEventListener('click', () => {
-    if (!useAudio) startWithAudio();
+    if (!useAudio && !firstGesture) startWithAudio();
   });
+
+  // 任意首次交互（点按 / 触摸 / 按键 / 滚轮）即接上音乐，无需点按钮
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) {
+    window.addEventListener(ev, function () {
+      if (firstGesture) return;
+      firstGesture = true;
+      if (!useAudio) startWithAudio();
+    }, { passive: true, once: true });
+  });
+
+  // 直接尝试自动播放：浏览器允许时（用户已授权 / 站点互动分高）打开即有声音
+  function tryAutoplay() {
+    try { bgm.currentTime = 0; } catch (e) {}
+    const p = bgm.play();
+    if (p && p.then) {
+      p.then(function () {
+        useAudio = true;
+        finished = false;
+        btn.textContent = '↻ 重播 (声画同步)';
+        btn.style.opacity = '.30';
+      }).catch(function () { /* 被浏览器拦截，等首次交互 */ });
+    }
+  }
 
   function tick(now) {
     let t;
@@ -3701,6 +3728,7 @@ window.ready = false;
   document.fonts.ready.then(() => {
     window.ready = true;
     startMs = performance.now();
+    tryAutoplay();
     requestAnimationFrame(tick);
   });
 })();
