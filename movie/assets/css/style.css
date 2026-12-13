@@ -59,6 +59,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
   -webkit-text-size-adjust: 100%;
+  /* 横向溢出改用 clip 拦截：clip 不会创建滚动容器，
+     也就不会把 body 的 overflow-y 连带提升成 auto
+     （iOS Safari 上那会造成滚动卡顿、回弹异常）。 */
+  overflow-x: clip;
 }
 
 body {
@@ -69,7 +73,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -342,6 +346,8 @@ html[data-theme="light"] .i-moon { display: block; }
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 60%, transparent);
   overflow: hidden;
+  /* 提示浏览器这条跑马灯独立合成，避免重绘牵连整页滚动 */
+  contain: paint;
 }
 .strip-track {
   display: flex;
@@ -349,6 +355,7 @@ html[data-theme="light"] .i-moon { display: block; }
   padding: 16px 0;
   width: max-content;
   animation: marquee 90s linear infinite;
+  will-change: transform;
 }
 .strip-track:hover { animation-play-state: paused; }
 .strip-track img {
@@ -1101,17 +1108,22 @@ body.is-locked { overflow: hidden; overscroll-behavior: none; }
 
   /* 搜索框吸顶，筛选条横向滑动不占高度 */
   .toolbar {
-    position: sticky;
-    top: var(--header-h);
-    z-index: 20;
     margin-inline: -16px;
-    padding: 10px 16px;
+    padding: 10px 16px 0;
     background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
     margin-bottom: 12px;
   }
+  /* 只有搜索框吸顶，筛选条留在文档流里，避免占满半屏遮挡海报 */
+  .search-box {
+    position: sticky;
+    top: calc(var(--header-h) + 8px);
+    z-index: 20;
+    padding: 6px 0;
+    background: var(--bg);
+  }
+  /* 移动端取消平滑滚动：跟手滑动时 smooth 会明显拖慢响应 */
+  html { scroll-behavior: auto; }
   .search-box input { height: 46px; font-size: 16px; }
   .select-row {
     display: flex;
@@ -1133,6 +1145,11 @@ body.is-locked { overflow: hidden; overscroll-behavior: none; }
 
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .tl-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  /* 屏外卡片跳过渲染，长列表滚动更跟手 */
+  .movie-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+  }
   .movie-title { font-size: 14.5px; }
   .movie-sub { font-size: 12px; }
   .poster-badge { font-size: 11.5px; padding: 2px 7px; }
