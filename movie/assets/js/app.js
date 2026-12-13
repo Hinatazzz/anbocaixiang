@@ -169,7 +169,7 @@
     return (
       '<button class="movie-card" type="button" data-idx="' + m._i + '" aria-label="' + esc(m.title) + '，' + m.year + ' 年，豆瓣 ' + (m.douban.score || '暂无') + ' 分">' +
         '<div class="poster">' +
-          '<img src="' + esc(m.thumb) + '" alt="' + esc(m.title) + ' 海报" loading="lazy" decoding="async" width="360" height="540">' +
+          '<img src="' + esc(m.thumb) + '" alt="' + esc(m.title) + ' 海报" loading="lazy" decoding="async" width="' + (m.thumbW || 360) + '" height="' + (m.thumbH || 540) + '">' +
           (score ? '<span class="poster-badge">' + score + '</span>' : '') +
           '<span class="poster-year">' + m.year + '</span>' +
         '</div>' +
@@ -566,7 +566,7 @@
 
     return '<div class="detail">' +
       '<div class="detail-poster">' +
-        '<img src="' + esc(m.poster) + '" alt="' + esc(m.title) + ' 海报" width="720" height="1080">' +
+        '<img src="' + esc(m.poster) + '" alt="' + esc(m.title) + ' 海报">' +
       '</div>' +
       '<div class="detail-main">' +
         '<p class="detail-kicker">' + m.year + ' · ' + esc(m._countries.join(' / ')) + '</p>' +
