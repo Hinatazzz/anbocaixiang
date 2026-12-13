@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://guojunchen.cn/movie/sitemap.xml

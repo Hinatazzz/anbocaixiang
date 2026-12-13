@@ -1,0 +1,25 @@
+{
+  "name": "电影宇宙 · 104 部私人片单",
+  "short_name": "电影宇宙",
+  "description": "1988–2026，104 部影片，三方评分，按上映时间排列。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "assets/img/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
