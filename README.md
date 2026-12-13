@@ -27,7 +27,7 @@
   th{background:#f5f5f5}
 </style>
 
-<p style="margin:0 0 14px"><a href="https://guojunchen.cn/">&larr; 返回定投记录主站</a></p>
+<p style="margin:0 0 14px"><a href="https://guojunchen.com/fund/">&larr; 返回定投记录主站</a></p>
 
 <h1>基金知识完整手册</h1>
 <div class="meta">整理日期 2026-09-26 ｜ 优化版（整合全部内容 + 补充缺口）｜ 全选复制可粘贴进苹果备忘录</div>
