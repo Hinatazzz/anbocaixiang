@@ -1,0 +1,53 @@
+name: Sync from guojunchen
+
+# 把 Hinatazzz/guojunchen 的内容同步到本仓库（anbocaixiang）
+# 作用：让 guojunchen.cn 与 guojunchen.com 内容保持一致
+# 注意：CNAME 文件必须排除，否则会把本仓库的 Pages 域名改成 guojunchen.com
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-guojunchen
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 本仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: 克隆源仓库
+        run: |
+          git clone --depth 1 https://github.com/Hinatazzz/guojunchen.git /tmp/src
+
+      - name: 同步内容（保留 CNAME 与 workflow）
+        run: |
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'CNAME' \
+            /tmp/src/ ./
+          echo "--- CNAME 保留检查 ---"
+          cat CNAME
+
+      - name: 提交并推送
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "内容一致，无需同步"
+            exit 0
+          fi
+          git add -A
+          git commit -m "sync: mirror content from guojunchen [skip ci]"
+          git push origin HEAD:main
