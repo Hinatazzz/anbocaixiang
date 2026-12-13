@@ -91,12 +91,11 @@
       }).join('');
     }
 
-    // 底部滚动条：均匀抽取 35 部再复制一份，既保留海报墙氛围，
-    // 又避免首屏为装饰区域准备全部 105 张缩略图。
+    // 底部滚动条：全部影片按时间顺序，复制一份实现无缝循环。
+    // 缩略图已 WebP 化且低优先级懒加载，全量展示开销可控。
     var strip = $('#stripTrack');
     if (strip) {
-      var sampled = MOVIES.filter(function (_, i) { return i % 3 === 0; });
-      var html = sampled.map(function (m) {
+      var html = MOVIES.map(function (m) {
         return pictureHTML(m.thumb,
           'alt="" loading="lazy" decoding="async" fetchpriority="low" width="' +
           (m.thumbW || 240) + '" height="' + (m.thumbH || 360) + '"');
