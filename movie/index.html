@@ -5,18 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>电影宇宙 · 104 部私人片单</title>
 <meta name="description" content="一份按上映时间排列的私人电影片单：104 部影片，1988–2026，涵盖豆瓣、IMDb、烂番茄三方评分。">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" id="themeColor" content="#0b0b0d">
+<meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="电影宇宙">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="电影宇宙 · 104 部私人片单">
 <meta property="og:description" content="1988–2026，104 部影片，三方评分，按上映时间排列。">
 <meta property="og:url" content="https://guojunchen.cn/movie/">
 <meta property="og:image" content="https://guojunchen.cn/movie/assets/posters/p004.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="504">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="电影宇宙私人片单海报">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="电影宇宙 · 104 部私人片单">
+<meta name="twitter:description" content="1988–2026，104 部影片，三方评分，按上映时间排列。">
+<meta name="twitter:image" content="https://guojunchen.cn/movie/assets/posters/p004.jpg">
+<meta name="twitter:image:alt" content="电影宇宙私人片单海报">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://guojunchen.cn/movie/">
-<link rel="stylesheet" href="assets/css/style.css?v=50960de4">
+<script>
+  // 在样式应用前恢复主题，避免浅色模式首屏闪一下深色背景。
+  try {
+    var savedTheme = localStorage.getItem('movie-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('themeColor').setAttribute(
+        'content', savedTheme === 'light' ? '#f7f5f1' : '#0b0b0d'
+      );
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/css/style.css?v=8ca02f6e">
+<script defer src="assets/js/data.js?v=3fe3fefa"></script>
+<script defer src="assets/js/app.js?v=834b6ea6"></script>
 </head>
 <body>
 
@@ -330,7 +355,5 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/data.js?v=3fe3fefa"></script>
-<script src="assets/js/app.js?v=7679512d"></script>
 </body>
 </html>

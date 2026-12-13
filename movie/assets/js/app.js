@@ -40,6 +40,14 @@
   }
   function isMobile() { return window.matchMedia('(max-width: 820px)').matches; }
   function isNarrow() { return window.matchMedia('(max-width: 640px)').matches; }
+  function scrollBehavior() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
+  function webpPath(path) { return String(path).replace(/\.jpe?g$/i, '.webp'); }
+  function pictureHTML(path, attrs) {
+    return '<picture><source srcset="' + esc(webpPath(path)) + '" type="image/webp">' +
+      '<img src="' + esc(path) + '" ' + attrs + '></picture>';
+  }
 
   /* ---------- 2. 数据预处理 ---------- */
   MOVIES.forEach(function (m, i) {
@@ -73,19 +81,25 @@
     // 背景海报墙：取豆瓣评分最高的若干部，打散排布
     var pool = MOVIES.slice().sort(function (a, b) {
       return (b.douban.score || 0) - (a.douban.score || 0);
-    }).slice(0, 24);
+    }).slice(0, 16);
     var backdrop = $('#heroBackdrop');
     if (backdrop) {
       backdrop.innerHTML = pool.map(function (m) {
-        return '<img src="' + esc(m.thumb) + '" alt="" loading="lazy" decoding="async">';
+        return pictureHTML(m.thumb,
+          'alt="" loading="lazy" decoding="async" fetchpriority="low" width="' +
+          (m.thumbW || 240) + '" height="' + (m.thumbH || 360) + '"');
       }).join('');
     }
 
-    // 底部滚动条：全部影片按时间顺序，复制一份实现无缝循环
+    // 底部滚动条：均匀抽取 35 部再复制一份，既保留海报墙氛围，
+    // 又避免首屏为装饰区域准备全部 105 张缩略图。
     var strip = $('#stripTrack');
     if (strip) {
-      var html = MOVIES.map(function (m) {
-        return '<img src="' + esc(m.thumb) + '" alt="" loading="lazy" decoding="async">';
+      var sampled = MOVIES.filter(function (_, i) { return i % 3 === 0; });
+      var html = sampled.map(function (m) {
+        return pictureHTML(m.thumb,
+          'alt="" loading="lazy" decoding="async" fetchpriority="low" width="' +
+          (m.thumbW || 240) + '" height="' + (m.thumbH || 360) + '"');
       }).join('');
       strip.innerHTML = html + html;
     }
@@ -169,7 +183,7 @@
     return (
       '<button class="movie-card" type="button" data-idx="' + m._i + '" aria-label="' + esc(m.title) + '，' + m.year + ' 年，豆瓣 ' + (m.douban.score || '暂无') + ' 分">' +
         '<div class="poster">' +
-          '<img src="' + esc(m.thumb) + '" alt="' + esc(m.title) + ' 海报" loading="lazy" decoding="async" width="' + (m.thumbW || 360) + '" height="' + (m.thumbH || 540) + '">' +
+          pictureHTML(m.thumb, 'alt="' + esc(m.title) + ' 海报" loading="lazy" decoding="async" width="' + (m.thumbW || 240) + '" height="' + (m.thumbH || 360) + '"') +
           (score ? '<span class="poster-badge">' + score + '</span>' : '') +
           '<span class="poster-year">' + m.year + '</span>' +
         '</div>' +
@@ -301,6 +315,39 @@
   }
 
   /* ---------- 5. 时间线 ---------- */
+  // 时间线、影人、洞察都在首屏下方，接近视口时再渲染，避免打开页面
+  // 就生成数百个卡片和图片节点。导航直达或打印时则立即补齐。
+  var deferredRendered = {};
+  function renderDeferred(name) {
+    if (deferredRendered[name]) return;
+    deferredRendered[name] = true;
+    if (name === 'timeline') renderTimeline();
+    if (name === 'people') renderPeople();
+    if (name === 'insight') renderInsight();
+  }
+  function initDeferred() {
+    var targets = [
+      ['timeline', $('#timeline')],
+      ['people', $('#people')],
+      ['insight', $('#insight')]
+    ];
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function (item) { renderDeferred(item[0]); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        renderDeferred(entry.target.id);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '900px 0px' });
+    targets.forEach(function (item) { if (item[1]) observer.observe(item[1]); });
+    window.addEventListener('beforeprint', function () {
+      targets.forEach(function (item) { renderDeferred(item[0]); });
+    });
+  }
+
   var timelineDecade = 'all';
 
   function renderTimeline() {
@@ -347,7 +394,7 @@
       renderTimeline();
       // 移动端点击后把按钮滚进视野
       if (isMobile() && btn.scrollIntoView) {
-        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        btn.scrollIntoView({ behavior: scrollBehavior(), inline: 'center', block: 'nearest' });
       }
     });
     $('#timelineList').addEventListener('click', function (e) {
@@ -379,7 +426,7 @@
     var box = $('#peopleGrid');
     box.innerHTML = list.map(function (p) {
       var thumbs = p.works.slice(0, 5).map(function (m) {
-        return '<img src="' + esc(m.thumb) + '" alt="' + esc(m.title) + '" loading="lazy" decoding="async">';
+        return pictureHTML(m.thumb, 'alt="" loading="lazy" decoding="async" fetchpriority="low" width="46" height="69"');
       }).join('');
       return '<button class="person" type="button" data-name="' + esc(p.name) + '" data-type="' + peopleTab + '">' +
         '<div class="person-head">' +
@@ -395,6 +442,7 @@
   function bindPeople() {
     $$('[data-people-tab]').forEach(function (tab) {
       tab.addEventListener('click', function () {
+        renderDeferred('people');
         peopleTab = tab.getAttribute('data-people-tab');
         $$('[data-people-tab]').forEach(function (t) {
           var on = t === tab;
@@ -415,7 +463,7 @@
       state.page = 1;
       refresh();
       var lib = $('#library');
-      if (lib) lib.scrollIntoView({ behavior: 'smooth' });
+      if (lib) lib.scrollIntoView({ behavior: scrollBehavior() });
       showToast('已筛选：' + state.person.name + ' 的作品');
     });
   }
@@ -487,7 +535,7 @@
     $('#ranking').innerHTML = list.map(function (m, i) {
       return '<li class="rank-item" data-idx="' + m._i + '" tabindex="0" role="button">' +
         '<span class="rank-num">' + (i + 1) + '</span>' +
-        '<img src="' + esc(m.thumb) + '" alt="" loading="lazy" decoding="async">' +
+        pictureHTML(m.thumb, 'alt="" loading="lazy" decoding="async" fetchpriority="low" width="44" height="66"') +
         '<span class="rank-info">' +
           '<span class="rank-title">' + esc(m.title) + '</span>' +
           '<span class="rank-sub">' + m.year + ' · ' + esc(m._directors.join(' / ')) + '</span>' +
@@ -500,6 +548,7 @@
   function bindInsight() {
     $$('[data-rank]').forEach(function (tab) {
       tab.addEventListener('click', function () {
+        renderDeferred('insight');
         $$('[data-rank]').forEach(function (t) {
           var on = t === tab;
           t.classList.toggle('is-active', on);
@@ -566,7 +615,7 @@
 
     return '<div class="detail">' +
       '<div class="detail-poster">' +
-        '<img src="' + esc(m.poster) + '" alt="' + esc(m.title) + ' 海报">' +
+        pictureHTML(m.poster, 'alt="' + esc(m.title) + ' 海报" decoding="async" fetchpriority="high" width="' + ((m.thumbW || 240) * 2) + '" height="' + ((m.thumbH || 360) * 2) + '"') +
       '</div>' +
       '<div class="detail-main">' +
         '<p class="detail-kicker">' + m.year + ' · ' + esc(m._countries.join(' / ')) + '</p>' +
@@ -643,7 +692,7 @@
         state.page = 1;
         closeDetail();
         refresh();
-        $('#library').scrollIntoView({ behavior: 'smooth' });
+        $('#library').scrollIntoView({ behavior: scrollBehavior() });
         showToast('已筛选：' + name + ' 的作品');
         return;
       }
@@ -660,7 +709,7 @@
         state.page = 1;
         closeDetail();
         refresh();
-        $('#library').scrollIntoView({ behavior: 'smooth' });
+        $('#library').scrollIntoView({ behavior: scrollBehavior() });
         showToast('已筛选：' + val);
       }
     });
@@ -673,6 +722,20 @@
       if (e.key === 'Escape') closeDetail();
       if (e.key === 'ArrowLeft' && !isNarrow()) stepDetail(-1);
       if (e.key === 'ArrowRight' && !isNarrow()) stepDetail(1);
+      if (e.key === 'Tab') {
+        var focusable = $$('button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])', modal)
+          .filter(function (el) { return el.offsetParent !== null; });
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     // 移动端：下滑关闭抽屉（仅在内容已滚到顶部时触发）
@@ -727,7 +790,13 @@
     var nav = $('#siteNav');
     var toggle = $('#navToggle');
 
-    function onScroll() {
+    var sectionEls = ['library', 'timeline', 'people', 'insight', 'about']
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    var navLinks = $$('[data-nav]');
+    var scrollQueued = false;
+    function updateScroll() {
+      scrollQueued = false;
       var y = window.scrollY || document.documentElement.scrollTop;
       header.classList.toggle('is-scrolled', y > 12);
       backTop.classList.toggle('is-shown', y > 520);
@@ -737,21 +806,32 @@
       progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
 
       // 当前区块高亮
-      var sections = ['library', 'timeline', 'people', 'insight', 'about'];
       var current = '';
-      sections.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 140) current = id;
+      sectionEls.forEach(function (el) {
+        if (el.getBoundingClientRect().top <= 140) current = el.id;
       });
-      $$('[data-nav]').forEach(function (a) {
+      navLinks.forEach(function (a) {
         a.classList.toggle('is-active', a.getAttribute('data-nav') === current);
       });
     }
+    function onScroll() {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      window.requestAnimationFrame(updateScroll);
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    updateScroll();
+
+    // 跑马灯离开视口后暂停，省电也减少持续合成开销。
+    var strip = $('#stripTrack');
+    if (strip && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        strip.classList.toggle('is-paused', !entries[0].isIntersecting);
+      }).observe(strip);
+    }
 
     backTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     });
 
     toggle.addEventListener('click', function () {
@@ -759,24 +839,30 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
+      var link = e.target.closest('a');
+      if (link) {
+        var target = (link.getAttribute('href') || '').slice(1);
+        renderDeferred(target);
         nav.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
 
-    // 主题
+    // 主题（首屏恢复在 index.html 的内联脚本里完成，这里只负责切换）
     var themeBtn = $('#themeBtn');
-    var saved = null;
-    try { saved = localStorage.getItem('movie-theme'); } catch (err) {}
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.setAttribute('data-theme', saved);
-    }
     themeBtn.addEventListener('click', function () {
       var now = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', now);
+      var themeColor = $('#themeColor');
+      if (themeColor) themeColor.setAttribute('content', now === 'light' ? '#f7f5f1' : '#0b0b0d');
       try { localStorage.setItem('movie-theme', now); } catch (err) {}
       showToast(now === 'light' ? '已切换到浅色' : '已切换到深色');
+    });
+
+    // 页脚等锚点直达屏下区块时，先同步补齐内容再跳转。
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (link) renderDeferred(link.getAttribute('href').slice(1));
     });
 
     // 随机抽片
@@ -803,14 +889,10 @@
     bindFilters();
     refresh();
 
-    renderTimeline();
     bindTimeline();
-
-    renderPeople();
     bindPeople();
-
-    renderInsight();
     bindInsight();
+    initDeferred();
 
     bindDetail();
     bindGlobal();
