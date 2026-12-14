@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M32 6 L54 34 H40 V58 H24 V34 H10 Z" fill="#c42a1f"
-        stroke="#151513" stroke-opacity="0.45" stroke-width="3.5" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00f0ff"/>
+      <stop offset="1" stop-color="#ff2d95"/>
+    </linearGradient>
+  </defs>
+  <!-- 黑底切角方块，右上角切角呼应主页卡片 -->
+  <polygon points="1,1 50,1 63,14 63,63 1,63" fill="#05050c" stroke="url(#neon)" stroke-width="2.5"/>
+  <!-- 故障风 Guo：青品红错位双影 + 渐变主层 -->
+  <text x="30.4" y="40.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00f0ff" opacity="0.85">Guo</text>
+  <text x="33.6" y="41.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ff2d95" opacity="0.85">Guo</text>
+  <text x="32" y="41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="url(#neon)">Guo</text>
 </svg>

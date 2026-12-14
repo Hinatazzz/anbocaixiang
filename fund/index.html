@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hinata定投记录</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>个人理财记录</title>
+<link rel="icon" href="/favicon.svg?v=glitch1" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=glitch1" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glitch1">
 <style>
 /* ---------- 字体 ---------- */
 @font-face { font-family:'Plex Mono'; src:url(../fonts/plex-mono-400.woff2) format('woff2'); font-weight:400; font-display:swap; }
@@ -261,7 +261,7 @@ a{color:inherit;text-decoration:none}
 
   <!-- 报头：品牌 + 时钟 + 三市场状态 -->
   <header class="mast">
-    <div class="brand"><h1>Hinata定投记录</h1></div>
+    <div class="brand"><h1>个人理财记录</h1></div>
     <div class="mast-meta">
       <span class="clock" id="clock">—</span>
       <span class="mkts" id="mkts"></span>
@@ -475,7 +475,7 @@ a{color:inherit;text-decoration:none}
     <p>本页持仓为 <b>24 只真实基金</b>，净值每次打开自动刷新，QDII 有 T+2 延迟；
       指数条为演示数据。本站仅作个人记录，<b>不构成投资建议</b>。<br>
       定投记录与基金知识学习备忘 · 投资有风险，入市需谨慎。</p>
-    <span id="footDate">Hinata定投记录 · —</span>
+    <span id="footDate">个人理财记录 · —</span>
   </footer>
 
 </div>
@@ -499,7 +499,7 @@ a{color:inherit;text-decoration:none}
   var days = dcaDays();
   var dayEl = $('dcaDay');
   if (dayEl) dayEl.textContent = '第 ' + days + ' 天';
-  document.title = 'Hinata定投记录 第' + days + '天';
+  document.title = '个人理财记录 第' + days + '天';
 
   /* ---------- 时钟 + 页脚日期 ---------- */
   var WD = ['日','一','二','三','四','五','六'];
@@ -509,7 +509,7 @@ a{color:inherit;text-decoration:none}
     var s = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) +
             ' 周' + WD[t.getDay()] + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ':' + pad(t.getSeconds());
     if (clockEl) clockEl.textContent = s;
-    if (footEl) footEl.textContent = 'Hinata定投记录 · ' + t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+    if (footEl) footEl.textContent = '个人理财记录 · ' + t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
   }
   tick();
   setInterval(tick, 1000);
