@@ -1,13 +1,13 @@
 {
-  "name": "电影档案 · 104 部私人片单",
+  "name": "电影档案 · 102 部私人片单",
   "short_name": "电影档案",
-  "description": "1988–2026，104 部影片，三方评分，按上映时间排列。",
+  "description": "1988–2026，102 部影片，三方评分，按上映时间排列。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0b0d",
-  "theme_color": "#0b0b0d",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
   "lang": "zh-CN",
   "icons": [
     {

@@ -3,60 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05060a">
 <meta name="robots" content="noindex">
 <title>404 · 这一页不存在 · guojunchen.com</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v=glitch1" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=glitch1" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glitch1">
 <style>
-@font-face { font-family:'Plex Mono'; src:url(/fonts/plex-mono-400.woff2) format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Plex Cond'; src:url(/fonts/plex-cond-700.woff2) format('woff2'); font-weight:700; font-display:swap; }
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 :root{
-  --paper:#f2efe8; --ink:#151513; --ink-2:#4b4943; --ink-3:#8b877d; --hair:#cdc7b9; --red:#c42a1f;
-  --f-sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
-  --f-num:'Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-  --f-disp:'Plex Cond','PingFang SC','Microsoft YaHei',sans-serif;
-  color-scheme:light;
+  --bg:#05060a;
+  --panel:rgba(10,14,24,.82);
+  --ink:#e8f6ff;
+  --ink-2:#8fa3b8;
+  --ink-3:#5a6e84;
+  --cyan:#00f0ff;
+  --magenta:#ff2a6d;
+  --font:"Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,
+         "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",monospace;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%}
+html,body{margin:0;padding:0;min-height:100%}
 body{
-  background:var(--paper); color:var(--ink);
-  font-family:var(--f-sans); line-height:1.7;
-  display:flex; align-items:center; justify-content:center; padding:24px;
+  background:var(--bg);color:var(--ink);
+  font:15px/1.7 var(--font);
+  -webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;overflow-x:hidden;
 }
-.box{max-width:520px; width:100%}
-.code{
-  font-family:var(--f-num); font-size:96px; font-weight:600; line-height:.9;
-  letter-spacing:-.04em; margin:0 0 6px; color:var(--ink);
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 15% 0%,rgba(0,240,255,.14),transparent 60%),
+    radial-gradient(55% 45% at 88% 15%,rgba(255,42,109,.15),transparent 60%),
+    var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.026) 0 1px,transparent 1px 3px),
+    linear-gradient(rgba(0,240,255,.048) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.048) 1px,transparent 1px);
+  background-size:100% 3px,56px 56px,56px 56px}
+
+.wrap{max-width:560px;width:100%;
+  filter:drop-shadow(0 0 24px rgba(255,42,109,.16))}
+.box{position:relative;padding:42px 36px 34px;
+  background:var(--panel);
+  border:1px solid rgba(255,42,109,.42);
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);
+  box-shadow:inset 0 0 42px rgba(0,0,0,.5)}
+.box::after{content:"";position:absolute;top:0;right:0;width:36px;height:36px;
+  pointer-events:none;
+  background:linear-gradient(45deg,transparent 48%,rgba(255,42,109,.75) 48%,rgba(255,42,109,.75) 53%,transparent 53%);
+  transform:translate(6px,-6px)}
+
+.status{margin:0 0 10px;font-size:12px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--magenta);
+  text-shadow:0 0 12px rgba(255,42,109,.65)}
+.code{position:relative;display:inline-block;margin:0;
+  font-size:clamp(72px,16vw,108px);font-weight:600;line-height:.95;
+  letter-spacing:-.03em;color:#fff;
+  text-shadow:0 0 20px rgba(0,240,255,.45)}
+.code::before,.code::after{content:"404";position:absolute;inset:0;pointer-events:none}
+.code::before{color:var(--cyan);z-index:-1;animation:glitch-a 3.2s steps(1) infinite}
+.code::after{color:var(--magenta);z-index:-2;animation:glitch-b 2.7s steps(1) infinite}
+@keyframes glitch-a{
+  0%,90%,100%{transform:none;clip-path:inset(0 0 100% 0)}
+  92%{transform:translate(-4px,1px);clip-path:inset(10% 0 58% 0)}
+  94%{transform:translate(3px,-1px);clip-path:inset(56% 0 12% 0)}
+  96%{transform:none;clip-path:inset(0 0 100% 0)}}
+@keyframes glitch-b{
+  0%,87%,100%{transform:none;clip-path:inset(0 0 100% 0)}
+  89%{transform:translate(4px,-1px);clip-path:inset(28% 0 44% 0)}
+  91%{transform:translate(-3px,1px);clip-path:inset(68% 0 6% 0)}
+  93%{transform:none;clip-path:inset(0 0 100% 0)}}
+
+h1{margin:16px 0 8px;font-size:22px;font-weight:600;color:#fff}
+.desc{margin:0;color:var(--ink-2)}
+.desc::before{content:"> ";color:var(--cyan)}
+.path{margin:12px 0 0;font-size:12.5px;color:var(--ink-3);word-break:break-all}
+.path code{color:var(--cyan);background:rgba(0,240,255,.08);
+  padding:2px 7px;border-radius:2px}
+
+hr{border:0;border-top:1px solid rgba(0,240,255,.18);margin:24px 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{display:inline-flex;align-items:center;padding:7px 12px;
+  font-size:13px;letter-spacing:.06em;color:var(--ink);
+  text-decoration:none;background:rgba(0,240,255,.06);
+  border:1px solid rgba(0,240,255,.28);
+  transition:border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+nav a::before{content:"// ";color:var(--magenta);opacity:.8}
+nav a:hover,nav a:focus-visible{color:var(--cyan);border-color:var(--cyan);
+  box-shadow:0 0 14px rgba(0,240,255,.26);transform:translateY(-1px);outline:none}
+nav a.primary{border-color:rgba(0,240,255,.6);color:var(--cyan)}
+
+.tip{margin:24px 0 0;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3)}
+.tip::before{content:"// ";color:var(--magenta)}
+
+@media (max-width:520px){
+  .box{padding:32px 22px 28px}
 }
-.code i{color:var(--red); font-style:normal}
-h1{font-family:var(--f-disp); font-size:24px; font-weight:700; margin:14px 0 6px}
-p{color:var(--ink-2); margin:0 0 10px; font-size:15px}
-hr{border:0; border-top:1px solid var(--hair); margin:22px 0}
-nav{display:flex; flex-wrap:wrap; gap:10px 20px; font-size:14px}
-nav a{
-  color:var(--ink); text-decoration:none;
-  border-bottom:1px solid var(--hair); padding-bottom:2px;
-  transition:border-color .15s;
+@media (prefers-reduced-motion:reduce){
+  .code::before,.code::after{animation:none}
+  nav a{transition:none}
+  nav a:hover{transform:none}
 }
-nav a:hover{border-color:var(--red)}
-.tip{margin-top:26px; font-family:var(--f-num); font-size:11px; color:var(--ink-3); letter-spacing:.02em}
 </style>
 </head>
 <body>
-<div class="box">
-  <p class="code">4<i>0</i>4</p>
-  <h1>这一页不存在</h1>
-  <p>地址可能写错了，或者这页已经搬走。</p>
-  <hr>
-  <nav>
-    <a href="/">回到首页</a>
-    <a href="/movie/">电影档案</a>
-    <a href="/readme.html">基金手册</a>
-    <a href="/261225/">圣诞树</a>
-  </nav>
-  <p class="tip">guojunchen.com</p>
-</div>
+<main class="wrap">
+  <div class="box">
+    <p class="status">// Signal Lost</p>
+    <p class="code" aria-label="404">404</p>
+    <h1>这一页不存在</h1>
+    <p class="desc">地址可能写错了，或者这页已经搬走。</p>
+    <p class="path">TARGET: <code id="badPath">ERR_NOT_FOUND</code></p>
+    <hr>
+    <nav aria-label="站内导航">
+      <a class="primary" href="/">回到首页</a>
+      <a href="/fund/">个人理财记录</a>
+      <a href="/movie/">电影档案</a>
+      <a href="/1225/">圣诞树</a>
+      <a href="/261225/">Gemini 圣诞树</a>
+    </nav>
+    <p class="tip">guojunchen.com</p>
+  </div>
+</main>
+<script>
+(function () {
+  var el = document.getElementById('badPath');
+  if (el && location.pathname) el.textContent = location.pathname;
+})();
+</script>
 </body>
 </html>

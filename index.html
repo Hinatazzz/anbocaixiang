@@ -3,33 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05060a">
 <title>guojunchen.com · 个人理财记录、电影与圣诞树</title>
-<meta name="description" content="郭军臣的个人站：个人理财记录、105 部私人电影片单，以及两棵圣诞树。">
+<meta name="description" content="郭军臣的个人站：个人理财记录、102 部私人电影片单，以及两棵圣诞树。">
 <link rel="canonical" href="https://guojunchen.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="guojunchen.com">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="guojunchen.com · 个人理财记录、电影与圣诞树">
-<meta property="og:description" content="个人理财记录、105 部私人电影片单，以及两棵圣诞树，都收在这里。">
+<meta property="og:description" content="个人理财记录、102 部私人电影片单，以及两棵圣诞树，都收在这里。">
 <meta property="og:url" content="https://guojunchen.com/">
+<meta property="og:image" content="https://guojunchen.com/icon-512.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="guojunchen.com · 个人理财记录、电影与圣诞树">
-<meta name="twitter:description" content="个人理财记录、105 部私人电影片单，以及两棵圣诞树，都收在这里。">
+<meta name="twitter:description" content="个人理财记录、102 部私人电影片单，以及两棵圣诞树，都收在这里。">
+<meta name="twitter:image" content="https://guojunchen.com/icon-512.png">
 <link rel="icon" href="/favicon.svg?v=glitch1" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=glitch1" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glitch1">
 <style>
+/* ---------- 本地等宽字体（零外链，中文平滑回退系统字体） ---------- */
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
 /* ---------- 基础：深黑底 + 霓虹青/品红，等宽未来感字体栈 ---------- */
 :root{
-  --bg:#05060a;              /* 深黑底 */
-  --panel:rgba(10,14,24,.72);/* 卡片暗色半透明底 */
-  --ink:#e8f6ff;             /* 主文字，冷白 */
-  --ink-2:#8fa3b8;           /* 次级文字，灰蓝 */
-  --cyan:#00f0ff;            /* 霓虹青 */
-  --magenta:#ff2a6d;         /* 霓虹品红 */
-  --violet:#b967ff;          /* 霓虹紫 */
-  --gold:#ffd678;            /* 圣诞树金 */
-  --font:"SF Mono",ui-monospace,Menlo,Consolas,"Roboto Mono",
+  --bg:#05060a;               /* 深黑底 */
+  --panel:rgba(10,14,24,.78); /* 卡片暗色半透明底 */
+  --ink:#e8f6ff;              /* 主文字，冷白 */
+  --ink-2:#8fa3b8;            /* 次级文字，灰蓝 */
+  --ink-3:#5a6e84;            /* 弱提示文字 */
+  --cyan:#00f0ff;             /* 霓虹青 */
+  --magenta:#ff2a6d;          /* 霓虹品红 */
+  --violet:#b967ff;           /* 霓虹紫 */
+  --gold:#ffd678;             /* 圣诞树金 */
+  --font:"Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,"Roboto Mono",
          "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",
          monospace;
   color-scheme:dark;
@@ -41,53 +50,66 @@ body{margin:0;background:var(--bg);color:var(--ink);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 ::selection{background:var(--magenta);color:#fff}
 
-/* ---------- 背景层：网格 + 扫描线 + 角落辉光（纯 CSS，无外部图片） ---------- */
+/* ---------- 背景层：角落辉光 + 细网格 + 扫描线（纯 CSS，无外部图片） ---------- */
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(60% 50% at 15% 0%,rgba(0,240,255,.14),transparent 60%),
-    radial-gradient(55% 45% at 90% 10%,rgba(255,42,109,.13),transparent 60%),
-    radial-gradient(70% 60% at 50% 115%,rgba(185,103,255,.12),transparent 65%),
+    radial-gradient(60% 50% at 15% 0%,rgba(0,240,255,.15),transparent 60%),
+    radial-gradient(55% 45% at 90% 10%,rgba(255,42,109,.14),transparent 60%),
+    radial-gradient(70% 60% at 50% 115%,rgba(185,103,255,.13),transparent 65%),
     var(--bg)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),
-    linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px);
+    repeating-linear-gradient(0deg,rgba(255,255,255,.026) 0 1px,transparent 1px 3px),
+    linear-gradient(rgba(0,240,255,.048) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.048) 1px,transparent 1px);
   background-size:100% 3px,56px 56px,56px 56px}
 
-/* ---------- 顶部终端式导航：无站名字样，只有状态点 + 板块链接 ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:10;
-  background:rgba(5,6,10,.66);
+/* ---------- 顶部终端式导航：状态点 + 板块快捷链接 + 命令触发按钮 ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;
+  background:rgba(5,6,10,.72);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   border-bottom:1px solid rgba(0,240,255,.22);
   box-shadow:0 1px 18px rgba(0,240,255,.10)}
-.nav-inner{max-width:1080px;margin:0 auto;padding:0 22px;height:52px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 22px;height:54px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav-status{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
-  font-size:12px;letter-spacing:.22em;color:var(--ink-2);text-transform:uppercase}
+  font-size:12px;letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase;
+  flex-shrink:0}
 .nav-status .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);
   box-shadow:0 0 10px var(--cyan),0 0 22px rgba(0,240,255,.6);
   animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-right{display:flex;align-items:center;gap:8px;min-width:0}
 .nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav-links::-webkit-scrollbar{display:none}
-.nav-links a{font-size:13px;letter-spacing:.08em;color:var(--ink-2);white-space:nowrap;
+.nav-links a{font-size:13px;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;
   display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
   transition:color .2s ease,text-shadow .2s ease}
 .nav-links a::before{content:"// ";color:var(--magenta);opacity:.75}
-.nav-links a:hover{color:var(--cyan);text-shadow:0 0 12px rgba(0,240,255,.8)}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cyan);
+  text-shadow:0 0 12px rgba(0,240,255,.8);outline:none}
 
-/* ---------- Hero：故障（glitch）大标题 ---------- */
-.hero{max-width:1080px;margin:0 auto;padding:172px 22px 76px;text-align:center}
+.cmd-trigger{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  height:30px;padding:0 10px;font-size:11.5px;letter-spacing:.12em;
+  color:var(--ink-2);background:rgba(0,240,255,.06);
+  border:1px solid rgba(0,240,255,.28);border-radius:3px;
+  transition:border-color .2s ease,color .2s ease,box-shadow .2s ease}
+.cmd-trigger:hover,.cmd-trigger:focus-visible{color:var(--cyan);
+  border-color:var(--cyan);box-shadow:0 0 14px rgba(0,240,255,.28);outline:none}
+.cmd-trigger kbd{font:600 11px/1 var(--font);color:var(--cyan)}
+
+/* ---------- Hero：故障（glitch）大标题 + 终端元信息条 ---------- */
+.hero{max-width:1080px;margin:0 auto;padding:164px 22px 68px;text-align:center}
 .hero .eyebrow{margin:0 0 18px;font-size:13px;letter-spacing:.34em;
   text-transform:uppercase;color:var(--cyan);
   text-shadow:0 0 14px rgba(0,240,255,.65)}
 .hero .eyebrow::before{content:"[ "}
 .hero .eyebrow::after{content:" ]"}
-.hero h1{margin:0;font-size:clamp(20px,4.8vw,60px);line-height:1.12;
+.hero h1{margin:0;font-size:clamp(26px,4.8vw,60px);line-height:1.15;
   font-weight:700;letter-spacing:.01em;white-space:nowrap}
 .glitch{position:relative;display:inline-block;color:#fff;
   text-shadow:0 0 18px rgba(0,240,255,.45)}
@@ -110,40 +132,89 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   93%{transform:none;clip-path:inset(0 0 100% 0)}}
 .hero h1 .neon{color:var(--magenta);
   text-shadow:0 0 16px rgba(255,42,109,.75),0 0 44px rgba(255,42,109,.4)}
-.hero p{margin:26px auto 0;max-width:620px;
-  font-size:clamp(16px,2.4vw,20px);line-height:1.65;color:var(--ink-2)}
-.hero p::before{content:"> ";color:var(--cyan)}
+.hero p.lead{margin:26px auto 0;max-width:700px;text-wrap:balance;
+  font-size:clamp(15.5px,2.2vw,19px);line-height:1.7;color:var(--ink-2)}
+.hero p.lead::before{content:"> ";color:var(--cyan)}
 
-/* ---------- 板块卡片：暗色半透明 + 霓虹描边 + 切角 ---------- */
+.hero-meta{margin:26px auto 0;display:inline-flex;align-items:center;gap:14px;
+  flex-wrap:wrap;justify-content:center;
+  padding:7px 14px;font-size:12px;letter-spacing:.12em;color:var(--ink-3);
+  border:1px solid rgba(0,240,255,.16);background:rgba(10,14,24,.55);
+  border-radius:3px}
+.hero-meta b{color:var(--ink-2);font-weight:500}
+.hero-meta .sep{opacity:.4}
+.hero-meta .hint-btn{color:var(--cyan);letter-spacing:.1em;
+  border-bottom:1px dashed rgba(0,240,255,.45);padding-bottom:1px;
+  transition:text-shadow .2s ease}
+.hero-meta .hint-btn:hover{text-shadow:0 0 10px rgba(0,240,255,.75)}
+
+/* ---------- 板块卡片：外层承载 drop-shadow 外发光，内层切角 + Spotlight 跟随微光 ---------- */
 .grid{max-width:1080px;margin:0 auto;padding:0 22px 100px;
-  display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{--accent:var(--cyan);position:relative;display:flex;flex-direction:column;
-  align-items:flex-start;min-height:320px;padding:38px 38px 34px;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+.card-wrap{--accent:var(--cyan);position:relative;display:flex;
+  filter:drop-shadow(0 0 0 transparent);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),filter .28s ease}
+.card-wrap:not(.is-soon):hover{transform:translate(-2px,-4px);
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 42%,transparent))
+         drop-shadow(5px 5px 0 color-mix(in srgb,var(--accent) 20%,transparent))}
+
+.card{position:relative;width:100%;display:flex;flex-direction:column;
+  align-items:flex-start;min-height:316px;padding:36px 36px 32px;
   background:var(--panel);
-  border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
-  /* 右上角切角，赛博朋克标志性造型 */
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  /* 右上角 26px 切角，赛博朋克标志性造型 */
   clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);
-  box-shadow:0 0 0 rgba(0,0,0,0),inset 0 0 42px rgba(0,0,0,.45);
-  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  box-shadow:inset 0 0 42px rgba(0,0,0,.48);
+  overflow:hidden;
+  transition:border-color .28s ease,background .28s ease}
+
+/* 顶部静态微辉光 + 鼠标跟随微光斑（magicui Spotlight 效果） */
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(90% 70% at 88% 0%,
-    color-mix(in srgb,var(--accent) 20%,transparent),transparent 58%)}
-.card:hover{transform:translate(-2px,-3px);
-  border-color:var(--accent);
-  box-shadow:0 0 26px color-mix(in srgb,var(--accent) 38%,transparent),
-             6px 6px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
-.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.card .kicker{margin:0 0 12px;font-size:12px;letter-spacing:.26em;
+  background:
+    radial-gradient(280px circle at var(--mx,88%) var(--my,0%),
+      color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%),
+    radial-gradient(85% 65% at 88% 0%,
+      color-mix(in srgb,var(--accent) 16%,transparent),transparent 58%);
+  opacity:.85;transition:opacity .28s ease}
+
+/* 右上角 45° 切角高亮斜边线 */
+.card::after{content:"";position:absolute;top:0;right:0;width:38px;height:38px;
+  pointer-events:none;
+  background:linear-gradient(45deg,transparent 48%,
+    color-mix(in srgb,var(--accent) 70%,transparent) 48%,
+    color-mix(in srgb,var(--accent) 70%,transparent) 53%,transparent 53%);
+  transform:translate(6px,-6px);opacity:.85;transition:opacity .28s ease}
+
+.card-wrap:not(.is-soon):hover .card{border-color:var(--accent);
+  background:rgba(12,17,30,.88)}
+.card-wrap:not(.is-soon):hover .card::after{opacity:1}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.card-head{width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:12px;position:relative;z-index:1}
+.card .kicker{margin:0;font-size:12px;letter-spacing:.18em;white-space:nowrap;
   text-transform:uppercase;color:var(--accent);
-  text-shadow:0 0 12px color-mix(in srgb,var(--accent) 70%,transparent)}
-.card h2{margin:0;font-size:clamp(30px,4vw,42px);line-height:1.15;
+  text-shadow:0 0 12px color-mix(in srgb,var(--accent) 68%,transparent)}
+.card .shortcut{font-size:11px;letter-spacing:.08em;color:var(--ink-3);
+  padding:2px 6px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+  border-radius:2px;margin-right:16px;transition:color .2s ease,border-color .2s ease}
+.card-wrap:not(.is-soon):hover .shortcut{color:var(--accent);
+  border-color:color-mix(in srgb,var(--accent) 75%,transparent)}
+
+.card h2{position:relative;z-index:1;margin:0;
+  font-size:clamp(28px,3.8vw,40px);line-height:1.15;
   font-weight:700;letter-spacing:.01em;color:#fff}
-.card p{margin:16px 0 0;font-size:15.5px;line-height:1.7;max-width:26em;color:var(--ink-2)}
-.card .more{margin-top:auto;padding-top:30px;font-size:14px;letter-spacing:.14em;
-  color:var(--accent);text-transform:uppercase}
+.card p{position:relative;z-index:1;margin:16px 0 0;
+  font-size:15.5px;line-height:1.72;max-width:26em;color:var(--ink-2)}
+.card .more{position:relative;z-index:1;margin-top:auto;padding-top:28px;
+  font-size:13.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
+  transition:text-shadow .25s ease,transform .25s ease}
 .card .more::before{content:"[ "}
 .card .more::after{content:" ] >>"}
-.card:hover .more{text-shadow:0 0 14px color-mix(in srgb,var(--accent) 85%,transparent)}
+.card-wrap:not(.is-soon):hover .more{
+  text-shadow:0 0 14px color-mix(in srgb,var(--accent) 85%,transparent);
+  transform:translateX(3px)}
 
 /* 各卡霓虹主题色 */
 .card-fund{--accent:#00ffa3}
@@ -152,11 +223,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .card-gemini{--accent:var(--magenta)}
 .card-tv{--accent:var(--cyan)}
 .card-anime{--accent:#ff7847}
-/* 即将上线占位卡：弱化显示，不可点 */
-.card-soon{opacity:.5;cursor:default}
-.card-soon:hover{transform:none;border-color:color-mix(in srgb,var(--accent) 45%,transparent);
-  box-shadow:0 0 0 rgba(0,0,0,0),inset 0 0 42px rgba(0,0,0,.45)}
-.card-soon .more::after{content:" ]"}
+
+/* 即将上线占位卡：弱化显示、不可点、悬停保持绝对静止 */
+.card-wrap.is-soon{opacity:.48;cursor:default}
+.card-wrap.is-soon .card{border-style:dashed}
+.card-wrap.is-soon .more::after{content:" ]"}
 
 /* ---------- 页脚 ---------- */
 .foot{border-top:1px solid rgba(0,240,255,.18);color:var(--ink-2);font-size:12.5px;
@@ -165,45 +236,96 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 .foot .sys::before{content:"// ";color:var(--magenta)}
 
-/* ---------- 滚动渐入（JS 加 .in 后显现；无 JS 时内容默认可见） ---------- */
+/* ---------- 滚动渐入（JS 启用后带交错延迟；入场完毕 .ready 立即清延迟以保证 hover 0 延迟） ---------- */
 .reveal{opacity:1;transform:none}
-.js .reveal{opacity:0;transform:translateY(24px);
-  transition:opacity .65s ease,transform .65s ease,
-             box-shadow .3s ease,border-color .3s ease}
-.js .reveal.in{opacity:1;transform:none}
-.js .reveal.in:hover{transform:translate(-2px,-3px)}
+.js .card-wrap.reveal{opacity:0;transform:translateY(24px);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),
+             transform .6s cubic-bezier(.22,1,.36,1),
+             filter .28s ease;
+  transition-delay:calc(var(--i,0) * 65ms)}
+.js .card-wrap.reveal.in{opacity:1;transform:none}
+.js .card-wrap.reveal.is-soon.in{opacity:.48}
+.js .card-wrap.reveal.ready{transition:transform .28s cubic-bezier(.22,1,.36,1),filter .28s ease;
+  transition-delay:0s}
+.js .card-wrap.reveal.in:not(.is-soon):hover{transform:translate(-2px,-4px)}
+
+/* ---------- 极简终端快捷跳转面板（LiveTerm 风格，按 / 或 Ctrl+K 呼出） ---------- */
+.cmd-mask{position:fixed;inset:0;z-index:50;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:14vh 16px 24px;
+  background:rgba(3,5,10,.74);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cmd-mask[hidden]{display:none}
+.cmd-box{width:100%;max-width:520px;background:rgba(10,14,24,.96);
+  border:1px solid rgba(0,240,255,.45);
+  box-shadow:0 0 36px rgba(0,240,255,.2),0 18px 50px rgba(0,0,0,.65);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.cmd-top{display:flex;align-items:center;gap:10px;padding:13px 16px;
+  border-bottom:1px solid rgba(0,240,255,.2)}
+.cmd-prompt{color:var(--cyan);font-weight:600;user-select:none}
+.cmd-input{flex:1;min-width:0;background:none;border:0;outline:none;
+  color:#fff;font:14.5px/1.4 var(--font)}
+.cmd-input::placeholder{color:var(--ink-3)}
+.cmd-esc{font-size:11px;color:var(--ink-3);padding:2px 6px;
+  border:1px solid rgba(143,163,184,.28);border-radius:2px}
+.cmd-list{list-style:none;margin:0;padding:8px}
+.cmd-item{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;border-radius:2px;color:var(--ink-2);cursor:pointer;
+  border-left:2px solid transparent;transition:background .15s ease,color .15s ease}
+.cmd-item[aria-selected="true"],.cmd-item:hover{background:rgba(0,240,255,.1);
+  color:#fff;border-left-color:var(--cyan)}
+.cmd-item .ci-main{display:flex;align-items:center;gap:10px;min-width:0}
+.cmd-item .ci-num{color:var(--magenta);font-size:12px}
+.cmd-item .ci-path{font-size:12px;color:var(--ink-3)}
+.cmd-empty{padding:18px 14px;text-align:center;font-size:13px;color:var(--ink-3)}
+.cmd-foot{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;
+  border-top:1px solid rgba(0,240,255,.14);font-size:11px;color:var(--ink-3);
+  letter-spacing:.08em}
 
 /* ---------- 移动端 ---------- */
 @media (max-width:734px){
-  .hero{padding:132px 20px 54px}
-  .grid{grid-template-columns:1fr;padding:0 16px 76px;gap:14px}
-  .card{min-height:260px;padding:30px 26px 28px}
-  .nav-links a{padding:0 7px}
+  .nav-inner{padding:0 14px;gap:14px}
   .nav-status .label{display:none}
+  .nav-links{gap:2px}
+  .nav-links a{font-size:12.5px;padding:0 6px}
+  .cmd-trigger .cmd-label{display:none}
+  .hero{padding:120px 18px 46px}
+  .hero h1{white-space:normal;font-size:clamp(26px,7.6vw,40px);line-height:1.25}
+  .hero-meta{font-size:11px;gap:8px;padding:6px 10px}
+  .hero-meta .desk-only{display:none}
+  .grid{grid-template-columns:1fr;padding:0 16px 76px;gap:16px}
+  .card{min-height:252px;padding:28px 24px 26px}
+  .card .shortcut{display:none}
 }
 
 /* ---------- 尊重减少动态偏好：关故障、脉冲与位移 ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .glitch::before,.glitch::after,.nav-status .dot{animation:none}
-  .card,.nav-links a{transition:none}
-  .card:hover,.js .reveal.in:hover{transform:none}
-  .js .reveal{opacity:1;transform:none;transition:none}
+  .card,.card-wrap,.nav-links a,.card .more{transition:none}
+  .card-wrap:not(.is-soon):hover,.js .card-wrap.reveal.in:not(.is-soon):hover{transform:none}
+  .js .card-wrap.reveal{opacity:1;transform:none;transition:none}
+  .js .card-wrap.reveal.is-soon{opacity:.48}
 }
 </style>
 </head>
 <body>
 
-<!-- 顶部终端式导航：状态点 + 四个板块快捷链接（无站名字样） -->
+<!-- 顶部终端式导航：状态点 + 四个已上线板块快捷链接 + 命令跳转入口 -->
 <header class="nav">
   <div class="nav-inner">
     <span class="nav-status"><span class="dot" aria-hidden="true"></span><span class="label">System Online</span></span>
-    <nav class="nav-links" aria-label="站内板块">
-      <a href="/fund/">个人理财记录</a>
-      <a href="/movie/">电影档案</a>
-      <a href="/1225/">圣诞树</a>
-      <a href="/261225/">Gemini 圣诞树</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="站内板块">
+        <a href="/fund/">理财</a>
+        <a href="/movie/">电影</a>
+        <a href="/1225/">圣诞树</a>
+        <a href="/261225/">Gemini 树</a>
+      </nav>
+      <button class="cmd-trigger" id="cmdBtn" type="button" aria-label="打开快捷跳转面板" title="快捷跳转 (/)">
+        <span class="cmd-label">CMD</span><kbd>/</kbd>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -211,55 +333,106 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <section class="hero">
   <p class="eyebrow">Personal Site</p>
   <h1><span class="glitch" data-text="个人理财记录、电影，">个人理财记录、电影，</span>与<span class="neon">两棵圣诞树</span>。</h1>
-  <p>个人理财记录、105 部私人电影片单，以及两棵会发光的圣诞树，都收在这里。</p>
+  <p class="lead">个人理财记录、102 部私人电影片单，以及两棵会发光的圣诞树，都收在这里。</p>
+  <div class="hero-meta" aria-label="站点状态">
+    <span>ONLINE <b>04</b></span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span>PENDING <b>02</b></span>
+    <span class="sep desk-only" aria-hidden="true">|</span>
+    <span class="desk-only">按 <button class="hint-btn" id="heroCmdBtn" type="button">/</button> 或 <b>1–4</b> 快速进入</span>
+  </div>
 </section>
 
-<!-- 四个板块卡片，整卡可点 -->
+<!-- 六张板块卡片（4 个已上线整卡可点 + 2 个即将上线占位） -->
 <main class="grid">
-  <a class="card card-fund reveal" href="/fund/">
-    <p class="kicker">// 01 · Fund</p>
-    <h2>个人理财记录</h2>
-    <p>每日理财记录：持仓、收益与配置跟踪，打开页面净值自动刷新。</p>
-    <span class="more">进入</span>
-  </a>
-  <a class="card card-movie reveal" href="/movie/">
-    <p class="kicker">// 02 · Archive</p>
-    <h2>电影档案</h2>
-    <p>105 部私人片单，按上映时间排列；豆瓣、IMDb、烂番茄三方评分，可筛选搜索、随机抽片。</p>
-    <span class="more">进入</span>
-  </a>
-  <a class="card card-tree reveal" href="/1225/">
-    <p class="kicker">// 03 · Christmas</p>
-    <h2>圣诞树</h2>
-    <p>Merry Christmas，一棵会发光的圣诞树。</p>
-    <span class="more">进入</span>
-  </a>
-  <a class="card card-gemini reveal" href="/261225/">
-    <p class="kicker">// 04 · Gemini Christmas</p>
-    <h2>Gemini 圣诞树</h2>
-    <p>星河凝翠 · 圣夜繁花，Gemini 做的另一棵圣诞树。</p>
-    <span class="more">进入</span>
-  </a>
-  <div class="card card-tv card-soon reveal">
-    <p class="kicker">// 05 · TV Archive</p>
-    <h2>电视剧档案</h2>
-    <p>国产剧、韩剧、日美剧，追过的剧都收在这里。</p>
-    <span class="more">即将上线</span>
+  <div class="card-wrap card-fund reveal" style="--i:0">
+    <a class="card" href="/fund/">
+      <div class="card-head">
+        <p class="kicker">// 01 · Fund</p>
+        <span class="shortcut" aria-hidden="true">1</span>
+      </div>
+      <h2>个人理财记录</h2>
+      <p>每日理财记录：持仓、收益与配置跟踪，打开页面净值自动刷新。</p>
+      <span class="more">进入</span>
+    </a>
   </div>
-  <div class="card card-anime card-soon reveal">
-    <p class="kicker">// 06 · Anime Archive</p>
-    <h2>动漫档案</h2>
-    <p>看过的番剧清单，都收在这里。</p>
-    <span class="more">即将上线</span>
+  <div class="card-wrap card-movie reveal" style="--i:1">
+    <a class="card" href="/movie/">
+      <div class="card-head">
+        <p class="kicker">// 02 · Archive</p>
+        <span class="shortcut" aria-hidden="true">2</span>
+      </div>
+      <h2>电影档案</h2>
+      <p>102 部私人片单，按上映时间排列；豆瓣、IMDb、烂番茄三方评分，可筛选搜索、随机抽片。</p>
+      <span class="more">进入</span>
+    </a>
+  </div>
+  <div class="card-wrap card-tree reveal" style="--i:2">
+    <a class="card" href="/1225/">
+      <div class="card-head">
+        <p class="kicker">// 03 · Christmas</p>
+        <span class="shortcut" aria-hidden="true">3</span>
+      </div>
+      <h2>圣诞树</h2>
+      <p>Merry Christmas，一棵会发光的圣诞树。</p>
+      <span class="more">进入</span>
+    </a>
+  </div>
+  <div class="card-wrap card-gemini reveal" style="--i:3">
+    <a class="card" href="/261225/">
+      <div class="card-head">
+        <p class="kicker">// 04 · Gemini Christmas</p>
+        <span class="shortcut" aria-hidden="true">4</span>
+      </div>
+      <h2>Gemini 圣诞树</h2>
+      <p>星河凝翠 · 圣夜繁花，Gemini 做的另一棵圣诞树。</p>
+      <span class="more">进入</span>
+    </a>
+  </div>
+  <div class="card-wrap card-tv is-soon reveal" style="--i:4">
+    <div class="card" aria-disabled="true">
+      <div class="card-head">
+        <p class="kicker">// 05 · TV Archive</p>
+      </div>
+      <h2>电视剧档案</h2>
+      <p>国产剧、韩剧、日美剧，追过的剧都收在这里。</p>
+      <span class="more">即将上线</span>
+    </div>
+  </div>
+  <div class="card-wrap card-anime is-soon reveal" style="--i:5">
+    <div class="card" aria-disabled="true">
+      <div class="card-head">
+        <p class="kicker">// 06 · Anime Archive</p>
+      </div>
+      <h2>动漫档案</h2>
+      <p>看过的番剧清单，都收在这里。</p>
+      <span class="more">即将上线</span>
+    </div>
   </div>
 </main>
 
 <footer class="foot">
   <div class="foot-inner">
     <span class="sys">End of Line</span>
-    <span>© <span id="year">2026</span></span>
+    <span>© <span id="year">2026</span> guojunchen.com</span>
   </div>
 </footer>
+
+<!-- 极简终端快捷跳转面板 -->
+<div class="cmd-mask" id="cmdMask" hidden role="dialog" aria-modal="true" aria-label="快捷跳转终端">
+  <div class="cmd-box">
+    <div class="cmd-top">
+      <span class="cmd-prompt" aria-hidden="true">&gt;_</span>
+      <input class="cmd-input" id="cmdInput" type="text" autocomplete="off" spellcheck="false" placeholder="输入关键词或编号（如 电影 / fund / 1）...">
+      <button class="cmd-esc" id="cmdEsc" type="button">ESC</button>
+    </div>
+    <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    <div class="cmd-foot">
+      <span>↑↓ 选择 · ENTER 进入</span>
+      <span>ESC 关闭</span>
+    </div>
+  </div>
+</div>
 
 <script>
 // 标记 JS 可用，渐入动画只在 JS 环境下启用，无 JS 时内容直接可见
@@ -268,23 +441,130 @@ document.documentElement.classList.add('js');
 // 页脚年份自动更新
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// 卡片滚动渐入；用户偏好减少动态时直接全部显示
+// 1. 卡片滚动交错渐入；完成后切为 .ready 清空入场延迟，确保悬停响应零延迟
 (function () {
-  var items = document.querySelectorAll('.reveal');
+  var items = document.querySelectorAll('.card-wrap.reveal');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
+    items.forEach(function (el) { el.classList.add('in', 'ready'); });
     return;
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
+        var el = entry.target;
+        el.classList.add('in');
+        var idx = parseInt(el.style.getPropertyValue('--i') || '0', 10) || 0;
+        setTimeout(function () { el.classList.add('ready'); }, 620 + idx * 65);
+        io.unobserve(el);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+// 2. 卡片鼠标跟随微光斑（Spotlight，仅桌面精细指针与非减少动态环境启用）
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  if (reduce || !fine) return;
+  document.querySelectorAll('.card-wrap:not(.is-soon) .card').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.removeProperty('--mx');
+      card.style.removeProperty('--my');
+    });
+  });
+})();
+
+// 3. 极简终端快捷跳转面板（/ 或 Ctrl+K 呼出，1-4 快捷直达）
+(function () {
+  var routes = [
+    { key: '1', name: '个人理财记录', path: '/fund/', kw: '1 fund licai 理财 基金 持仓' },
+    { key: '2', name: '电影档案', path: '/movie/', kw: '2 movie archive 电影 片单 豆瓣' },
+    { key: '3', name: '圣诞树', path: '/1225/', kw: '3 1225 tree christmas 圣诞树' },
+    { key: '4', name: 'Gemini 圣诞树', path: '/261225/', kw: '4 261225 gemini tree christmas 圣诞树' }
+  ];
+  var mask = document.getElementById('cmdMask');
+  var input = document.getElementById('cmdInput');
+  var list = document.getElementById('cmdList');
+  var filtered = routes.slice();
+  var active = 0;
+
+  function render() {
+    list.innerHTML = '';
+    if (!filtered.length) {
+      var empty = document.createElement('li');
+      empty.className = 'cmd-empty';
+      empty.textContent = '// 未找到匹配板块';
+      list.appendChild(empty);
+      return;
+    }
+    if (active >= filtered.length) active = 0;
+    filtered.forEach(function (r, idx) {
+      var li = document.createElement('li');
+      li.className = 'cmd-item';
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', idx === active ? 'true' : 'false');
+      li.innerHTML = '<span class="ci-main"><span class="ci-num">0' + r.key + '</span><span>' + r.name + '</span></span>' +
+                     '<span class="ci-path">' + r.path + '</span>';
+      li.addEventListener('mouseenter', function () { active = idx; render(); });
+      li.addEventListener('click', function () { location.href = r.path; });
+      list.appendChild(li);
+    });
+  }
+
+  function openCmd() {
+    mask.hidden = false;
+    input.value = '';
+    filtered = routes.slice();
+    active = 0;
+    render();
+    input.focus();
+  }
+
+  function closeCmd() {
+    mask.hidden = true;
+  }
+
+  document.getElementById('cmdBtn').addEventListener('click', openCmd);
+  document.getElementById('heroCmdBtn').addEventListener('click', openCmd);
+  document.getElementById('cmdEsc').addEventListener('click', closeCmd);
+  mask.addEventListener('click', function (e) { if (e.target === mask) closeCmd(); });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    filtered = !q ? routes.slice() : routes.filter(function (r) {
+      return r.kw.toLowerCase().indexOf(q) !== -1 || r.name.toLowerCase().indexOf(q) !== -1;
+    });
+    active = 0;
+    render();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!mask.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeCmd(); }
+      else if (e.key === 'ArrowDown' && filtered.length) { e.preventDefault(); active = (active + 1) % filtered.length; render(); }
+      else if (e.key === 'ArrowUp' && filtered.length) { e.preventDefault(); active = (active - 1 + filtered.length) % filtered.length; render(); }
+      else if (e.key === 'Enter' && filtered[active]) { e.preventDefault(); location.href = filtered[active].path; }
+      return;
+    }
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+    if ((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      openCmd();
+      return;
+    }
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '1' && e.key <= '4') {
+      var target = routes[parseInt(e.key, 10) - 1];
+      if (target) location.href = target.path;
+    }
+  });
 })();
 </script>
 </body>
