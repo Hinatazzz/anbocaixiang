@@ -405,6 +405,7 @@ def build_synced_movies(
             "runtimeMin": c["runtimeMin"],
             "aka": c["aka"],
             "imdbId": c["imdbId"],
+            "doubanId": old.get("doubanId", "") if old else "",
             "douban": c["douban"],
             "imdb": c["imdb"],
             "rt": c["rt"],

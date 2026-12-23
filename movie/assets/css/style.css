@@ -577,6 +577,35 @@ html[data-theme="dark"] .hero h1::after {
 }
 .select select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
 
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.quick-pill {
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.quick-pill:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.quick-pill.is-active {
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+  border-color: color-mix(in srgb, var(--violet) 75%, #fff);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(185, 103, 255, .36);
+}
+
 .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 0; }
 .chip {
   display: inline-flex;

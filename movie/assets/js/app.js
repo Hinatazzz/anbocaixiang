@@ -132,6 +132,8 @@
     genre: 'all',
     country: 'all',
     sort: 'date-asc',
+    db9: false,
+    hasRt: false,
     person: null,
     page: 1
   };
@@ -160,6 +162,8 @@
       if (state.decade !== 'all' && m._decade !== Number(state.decade)) return false;
       if (state.genre !== 'all' && m._genres.indexOf(state.genre) < 0) return false;
       if (state.country !== 'all' && m._countries.indexOf(state.country) < 0) return false;
+      if (state.db9 && (m.douban.score || 0) < 9) return false;
+      if (state.hasRt && m.rt == null) return false;
       if (state.person) {
         var pool = state.person.type === 'director' ? m._directors : m._cast;
         if (pool.indexOf(state.person.name) < 0) return false;
@@ -228,6 +232,8 @@
     if (state.decade !== 'all') chips.push({ key: 'decade', label: state.decade + ' 年代' });
     if (state.genre !== 'all') chips.push({ key: 'genre', label: '类型：' + state.genre });
     if (state.country !== 'all') chips.push({ key: 'country', label: '地区：' + state.country });
+    if (state.db9) chips.push({ key: 'db9', label: '豆瓣 9 分+' });
+    if (state.hasRt) chips.push({ key: 'rt', label: '有烂番茄评分' });
     if (state.person) {
       chips.push({ key: 'person', label: (state.person.type === 'director' ? '导演：' : '演员：') + state.person.name });
     }
@@ -237,8 +243,18 @@
     }).join('');
   }
 
+  function syncQuickPills() {
+    $$('[data-quick]').forEach(function (btn) {
+      var k = btn.getAttribute('data-quick');
+      var on = (k === 'db9' && state.db9) || (k === 'rt' && state.hasRt);
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function refresh() {
     applyFilters();
+    syncQuickPills();
     renderChips();
     renderGrid();
   }
@@ -248,6 +264,8 @@
     state.decade = 'all';
     state.genre = 'all';
     state.country = 'all';
+    state.db9 = false;
+    state.hasRt = false;
     state.person = null;
     state.page = 1;
     $('#searchInput').value = '';
@@ -299,6 +317,19 @@
       state.sort = e.target.value; state.page = 1; refresh();
     });
 
+    var quickBox = $('#quickFilters');
+    if (quickBox) {
+      quickBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-quick]');
+        if (!btn) return;
+        var k = btn.getAttribute('data-quick');
+        if (k === 'db9') state.db9 = !state.db9;
+        if (k === 'rt') state.hasRt = !state.hasRt;
+        state.page = 1;
+        refresh();
+      });
+    }
+
     $('#activeFilters').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-clear]');
       if (!btn) return;
@@ -307,6 +338,8 @@
       if (key === 'decade') { state.decade = 'all'; $('#decadeSelect').value = 'all'; }
       if (key === 'genre') { state.genre = 'all'; $('#genreSelect').value = 'all'; }
       if (key === 'country') { state.country = 'all'; $('#countrySelect').value = 'all'; }
+      if (key === 'db9') state.db9 = false;
+      if (key === 'rt') state.hasRt = false;
       if (key === 'person') state.person = null;
       state.page = 1;
       refresh();
@@ -848,9 +881,14 @@
       links += '<a class="link-out" href="https://www.imdb.com/title/' + esc(m.imdbId) + '/" target="_blank" rel="noopener noreferrer">' +
         'IMDb 条目<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
     }
-    links += '<a class="link-out" href="https://search.douban.com/movie/subject_search?search_text=' +
-      encodeURIComponent(m.title) + '" target="_blank" rel="noopener noreferrer">' +
-      '豆瓣搜索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+    if (m.doubanId) {
+      links += '<a class="link-out" href="https://movie.douban.com/subject/' + esc(m.doubanId) + '/" target="_blank" rel="noopener noreferrer">' +
+        '豆瓣条目<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+    } else {
+      links += '<a class="link-out" href="https://search.douban.com/movie/subject_search?search_text=' +
+        encodeURIComponent(m.title) + '" target="_blank" rel="noopener noreferrer">' +
+        '豆瓣搜索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+    }
     links += '<button class="link-out" type="button" data-copy-link>' +
       '复制链接<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>';
     links += '<button class="link-out" type="button" data-random-next title="随机换一部">' +
