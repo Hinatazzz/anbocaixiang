@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#010205" />
+    <title>星轨鎏年 · 2026 岁序倒计时</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>"
+    />
+    <script type="module" crossorigin src="./assets/index-G0I-J6MM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-O16KDU.css">
+  </head>
+  <body>
+    <!-- 3D WebGL 粒子宇宙舞台 -->
+    <div id="canvas-container" aria-label="2026 3D 粒子光效倒计时舞台"></div>
+
+    <!-- 高定中文杂志排版叠层（pointer-events: none，不遮挡画布交互） -->
+    <div id="overlay" class="overlay">
+      <!-- 左侧编辑部级排布（实时模式主视觉） -->
+      <header id="titleBlock" class="title-block">
+        <div id="elEyebrow" class="eyebrow">星河序曲 · 2026</div>
+        <h1 class="headline" aria-label="星轨鎏年 岁序新章">
+          <span id="elLine1" class="headline-line shimmer-gold">星轨鎏年</span>
+          <span id="elLine2" class="headline-line shimmer-gold">岁序新章</span>
+        </h1>
+        <div id="elRule" class="rule"></div>
+        <div id="elSub" class="sub">2026 跨年星辰倒计时</div>
+
+        <!-- 实时精准倒计时铭牌 -->
+        <div id="liveReadout" class="live-readout">
+          <div class="readout-unit">
+            <span id="valDays" class="readout-num">00</span>
+            <span class="readout-label">天</span>
+          </div>
+          <span class="readout-sep">:</span>
+          <div class="readout-unit">
+            <span id="valHours" class="readout-num">00</span>
+            <span class="readout-label">时</span>
+          </div>
+          <span class="readout-sep">:</span>
+          <div class="readout-unit">
+            <span id="valMins" class="readout-num">00</span>
+            <span class="readout-label">分</span>
+          </div>
+          <span class="readout-sep">:</span>
+          <div class="readout-unit">
+            <span id="valSecs" class="readout-num">00</span>
+            <span class="readout-label">秒</span>
+          </div>
+        </div>
+        <div id="targetHint" class="target-hint">距 2027 年 1 月 1 日 零点</div>
+      </header>
+
+      <!-- 冲刺与盛典顶部极简横幅（居中 C 位模式浮现） -->
+      <div id="ceremonyBanner" class="ceremony-banner" aria-live="polite">
+        <div id="bannerEyebrow" class="banner-eyebrow">2026 · 终极十秒倒数</div>
+        <div id="bannerTitle" class="banner-title shimmer-gold">星河汇聚 · 耀启新元</div>
+      </div>
+
+      <!-- 手势状态实时指示胶囊 -->
+      <div id="gestureBadge" class="gesture-badge" hidden>
+        <span class="gesture-dot"></span>
+        <span id="gestureText">等待识别手掌...</span>
+      </div>
+
+      <!-- 左下角低调中文铭文 -->
+      <footer id="elTag" class="tag-bottom">
+        <span>星辰钟表 · 2026 典藏版</span>
+        <span class="tag-hint">拖拽环绕视角 · 点击夜空燃放五彩烟花 · 空格键 10 秒冲刺</span>
+      </footer>
+    </div>
+
+    <!-- 右下角极简磨砂金边控制胶囊 -->
+    <nav id="controlDock" class="control-dock" aria-label="场景控制">
+      <button id="btnSprint" class="pill-btn pill-primary" type="button" title="一键体验 2026 最后 10 秒冲刺盛典（空格键）">
+        <span class="pill-icon">✦</span>
+        <span id="btnSprintLabel">10秒跨年冲刺</span>
+      </button>
+
+      <button id="btnLive" class="pill-btn" type="button" hidden title="返回实时跨年倒计时">
+        <span class="pill-icon">⏱</span>
+        <span>实时倒计时</span>
+      </button>
+
+      <button id="btnAudio" class="pill-btn" type="button" title="开启/关闭交响氛围与倒计时音效（M 键）">
+        <span id="audioIcon" class="pill-icon">🔇</span>
+        <span id="audioLabel">音效</span>
+      </button>
+
+      <button id="btnHand" class="pill-btn" type="button" title="开启摄像头手势控制（张掌散开 / 握拳汇聚）">
+        <span class="pill-icon">✋</span>
+        <span id="handLabel">手势</span>
+      </button>
+
+      <button id="btnSettings" class="pill-btn pill-icon-only" type="button" title="主题与光效设置">
+        <span>⚙</span>
+      </button>
+    </nav>
+
+    <!-- 可折叠极简暗金磨砂设置浮层 -->
+    <aside id="settingsDrawer" class="settings-drawer" hidden>
+      <div class="drawer-header">
+        <span class="drawer-title">星辰光效工坊</span>
+        <button id="btnCloseSettings" class="drawer-close" type="button" aria-label="关闭设置">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-label">高定光效主题</div>
+        <div id="themeGrid" class="theme-grid"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="section-row">
+          <span class="section-label">星芒辉光强度</span>
+          <span id="bloomVal" class="section-value">0.58</span>
+        </div>
+        <input id="bloomRange" class="gold-slider" type="range" min="0.15" max="1.15" step="0.02" value="0.58" />
+      </div>
+
+      <div class="drawer-actions">
+        <button id="btnScatter" class="drawer-btn" type="button">✧ 星河散开 / 聚拢</button>
+        <button id="btnFirework" class="drawer-btn" type="button">🎆 齐射五彩烟花</button>
+        <button id="btnPure" class="drawer-btn" type="button">👁 纯享壁纸（按 H）</button>
+        <button id="btnFullscreen" class="drawer-btn" type="button">⛶ 全屏大屏</button>
+      </div>
+    </aside>
+
+    <!-- 纯享模式恢复角标 -->
+    <button id="btnRestoreUi" class="restore-ui-btn" type="button" hidden title="恢复界面（按 H）">✦ 显示控制</button>
+
+    <!-- 轻提示 Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- WebGL 异常降级层 -->
+    <div id="fatal" class="fatal" hidden>
+      <div class="fatal-box">
+        <h2>无法初始化 3D 粒子引擎</h2>
+        <p id="fatalMsg">请确认浏览器已开启 WebGL 硬件加速。</p>
+      </div>
+    </div>
+
+  </body>
+</html>
