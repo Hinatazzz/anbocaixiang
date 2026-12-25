@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#05060a">
-<title>guojunchen.com · 个人理财记录、电影、圣诞树与跨年倒计时</title>
-<meta name="description" content="郭军臣的个人站：个人理财记录、102 部私人电影片单、Gemini 圣诞树与 2027 星辰粒子跨年倒计时。">
+<title>guojunchen.com · 记录生活，也收藏光影与星辰</title>
+<meta name="description" content="郭军臣的个人站：个人理财记录、102 部私人电影片单、星河圣诞树与 2027 跨年倒计时。">
 <link rel="canonical" href="https://guojunchen.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="guojunchen.com">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="guojunchen.com · 个人理财记录、电影、圣诞树与跨年倒计时">
-<meta property="og:description" content="个人理财记录、102 部私人电影片单、Gemini 圣诞树与 2027 跨年倒计时，都收在这里。">
+<meta property="og:title" content="guojunchen.com · 记录生活，也收藏光影与星辰">
+<meta property="og:description" content="个人理财记录、102 部私人电影片单、星河圣诞树与 2027 跨年倒计时，都收在这里。">
 <meta property="og:url" content="https://guojunchen.com/">
 <meta property="og:image" content="https://guojunchen.com/og-cover.jpg?v=cyber1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="guojunchen.com · 个人理财记录、电影、圣诞树与跨年倒计时">
+<meta property="og:image:alt" content="guojunchen.com · 记录生活，也收藏光影与星辰">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="guojunchen.com · 个人理财记录、电影、圣诞树与跨年倒计时">
-<meta name="twitter:description" content="个人理财记录、102 部私人电影片单、Gemini 圣诞树与 2027 跨年倒计时，都收在这里。">
+<meta name="twitter:title" content="guojunchen.com · 记录生活，也收藏光影与星辰">
+<meta name="twitter:description" content="个人理财记录、102 部私人电影片单、星河圣诞树与 2027 跨年倒计时，都收在这里。">
 <meta name="twitter:image" content="https://guojunchen.com/og-cover.jpg?v=cyber1">
-<meta name="twitter:image:alt" content="guojunchen.com · 个人理财记录、电影、圣诞树与跨年倒计时">
+<meta name="twitter:image:alt" content="guojunchen.com · 记录生活，也收藏光影与星辰">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
       "@id": "https://guojunchen.com/#website",
       "url": "https://guojunchen.com/",
       "name": "guojunchen.com",
-      "description": "郭军臣的个人站：个人理财记录、102 部私人电影片单、Gemini 圣诞树与 2027 星辰粒子跨年倒计时。",
+      "description": "郭军臣的个人站：个人理财记录、102 部私人电影片单、星河圣诞树与 2027 跨年倒计时。",
       "inLanguage": "zh-CN",
       "publisher": { "@id": "https://guojunchen.com/#person" }
     },
@@ -69,12 +69,13 @@
   --font:"Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,"Roboto Mono",
          "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",
          monospace;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.6 var(--font);
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  font:15.5px/1.6 var(--font);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -130,15 +131,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   border-color:var(--cyan);box-shadow:0 0 14px rgba(0,240,255,.28);outline:none}
 .cmd-trigger kbd{font:600 11px/1 var(--font);color:var(--cyan)}
 
-/* ---------- Hero：故障（glitch）大标题 + 终端元信息条 ---------- */
-.hero{max-width:1080px;margin:0 auto;padding:164px 22px 68px;text-align:center}
-.hero .eyebrow{margin:0 0 18px;font-size:13px;letter-spacing:.34em;
+/* ---------- Hero：故障（glitch）大标题 + 终端元信息条（收紧首屏间距，一眼直达全部 4 卡） ---------- */
+.hero{max-width:1080px;margin:0 auto;padding:96px 22px 32px;text-align:center}
+.hero .eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.34em;
   text-transform:uppercase;color:var(--cyan);
   text-shadow:0 0 14px rgba(0,240,255,.65)}
 .hero .eyebrow::before{content:"[ "}
 .hero .eyebrow::after{content:" ]"}
-.hero h1{margin:0;font-size:clamp(26px,4.8vw,60px);line-height:1.15;
-  font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.hero h1{margin:0;font-family:var(--font-sans);font-size:clamp(28px,4.2vw,52px);line-height:1.18;
+  font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.mobile-br{display:none}
 .glitch{position:relative;display:inline-block;color:#fff;
   text-shadow:0 0 18px rgba(0,240,255,.45)}
 .glitch::before,.glitch::after{content:attr(data-text);
@@ -160,14 +162,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   93%{transform:none;clip-path:inset(0 0 100% 0)}}
 .hero h1 .neon{color:var(--magenta);
   text-shadow:0 0 16px rgba(255,42,109,.75),0 0 44px rgba(255,42,109,.4)}
-.hero p.lead{margin:26px auto 0;max-width:700px;text-wrap:balance;
-  font-size:clamp(15.5px,2.2vw,19px);line-height:1.7;color:var(--ink-2)}
-.hero p.lead::before{content:"> ";color:var(--cyan)}
+.hero p.lead{margin:16px auto 0;max-width:680px;text-wrap:balance;
+  font-family:var(--font-sans);font-size:clamp(14.5px,1.6vw,17px);line-height:1.68;color:var(--ink-2)}
+.hero p.lead::before{content:"> ";font-family:var(--font);color:var(--cyan)}
 
-.hero-meta{margin:26px auto 0;display:inline-flex;align-items:center;gap:14px;
+.hero-meta{margin:18px auto 0;display:inline-flex;align-items:center;gap:14px;
   flex-wrap:wrap;justify-content:center;
-  padding:7px 14px;font-size:12px;letter-spacing:.12em;color:var(--ink-3);
-  border:1px solid rgba(0,240,255,.16);background:rgba(10,14,24,.55);
+  padding:6px 14px;font-size:11.5px;letter-spacing:.12em;color:var(--ink-3);
+  border:1px solid rgba(0,240,255,.18);background:rgba(10,14,24,.6);
   border-radius:3px}
 .hero-meta b{color:var(--ink-2);font-weight:500}
 .hero-meta .sep{opacity:.4}
@@ -176,23 +178,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   transition:text-shadow .2s ease}
 .hero-meta .hint-btn:hover{text-shadow:0 0 10px rgba(0,240,255,.75)}
 
-/* ---------- 板块卡片：外层承载 drop-shadow 外发光，内层切角 + Spotlight 跟随微光 ---------- */
-.grid{max-width:1080px;margin:0 auto;padding:0 22px 100px;
-  display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* ---------- 板块卡片：紧致赛博切角 + 外发光 + Spotlight 跟随微光 ---------- */
+.main-wrap{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:0 22px 42px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 
 .card-wrap{--accent:var(--cyan);position:relative;display:flex;
   filter:drop-shadow(0 0 0 transparent);
   transition:transform .28s cubic-bezier(.22,1,.36,1),filter .28s ease}
 .card-wrap:not(.is-soon):hover{transform:translate(-2px,-4px);
-  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 42%,transparent))
-         drop-shadow(5px 5px 0 color-mix(in srgb,var(--accent) 20%,transparent))}
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 44%,transparent))
+         drop-shadow(5px 5px 0 color-mix(in srgb,var(--accent) 22%,transparent))}
 
 .card{position:relative;width:100%;display:flex;flex-direction:column;
-  align-items:flex-start;min-height:316px;padding:36px 36px 32px;
+  align-items:flex-start;min-height:212px;padding:24px 28px 22px;
   background:var(--panel);
   border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
-  /* 右上角 26px 切角，赛博朋克标志性造型 */
-  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);
+  /* 右上角 24px 切角，赛博朋克标志性造型 */
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);
   box-shadow:inset 0 0 42px rgba(0,0,0,.48);
   overflow:hidden;
   transition:border-color .28s ease,background .28s ease}
@@ -220,23 +222,29 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
 .card-head{width:100%;display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:12px;position:relative;z-index:1}
-.card .kicker{margin:0;font-size:12px;letter-spacing:.18em;white-space:nowrap;
+  gap:10px;margin-bottom:10px;position:relative;z-index:1}
+.card .kicker{margin:0;font-size:11.5px;letter-spacing:.18em;white-space:nowrap;
   text-transform:uppercase;color:var(--accent);
   text-shadow:0 0 12px color-mix(in srgb,var(--accent) 68%,transparent)}
+.card-head-right{display:inline-flex;align-items:center;gap:8px;margin-right:16px}
+.card .badge{font-size:11px;letter-spacing:.06em;white-space:nowrap;
+  color:color-mix(in srgb,var(--accent) 92%,#fff);
+  padding:2px 8px;border-radius:2px;
+  background:color-mix(in srgb,var(--accent) 12%,rgba(5,8,16,.75));
+  border:1px solid color-mix(in srgb,var(--accent) 36%,transparent)}
 .card .shortcut{font-size:11px;letter-spacing:.08em;color:var(--ink-3);
   padding:2px 6px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
-  border-radius:2px;margin-right:16px;transition:color .2s ease,border-color .2s ease}
+  border-radius:2px;transition:color .2s ease,border-color .2s ease}
 .card-wrap:not(.is-soon):hover .shortcut{color:var(--accent);
   border-color:color-mix(in srgb,var(--accent) 75%,transparent)}
 
 .card h2{position:relative;z-index:1;margin:0;
-  font-size:clamp(28px,3.8vw,40px);line-height:1.15;
-  font-weight:700;letter-spacing:.01em;color:#fff}
-.card p{position:relative;z-index:1;margin:16px 0 0;
-  font-size:15.5px;line-height:1.72;max-width:26em;color:var(--ink-2)}
-.card .more{position:relative;z-index:1;margin-top:auto;padding-top:28px;
-  font-size:13.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
+  font-family:var(--font-sans);font-size:clamp(24px,2.5vw,30px);line-height:1.2;
+  font-weight:700;letter-spacing:.02em;color:#fff}
+.card p{position:relative;z-index:1;margin:10px 0 0;
+  font-family:var(--font-sans);font-size:14.5px;line-height:1.68;max-width:30em;color:var(--ink-2)}
+.card .more{position:relative;z-index:1;margin-top:auto;padding-top:18px;
+  font-size:13px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
   transition:text-shadow .25s ease,transform .25s ease}
 .card .more::before{content:"[ "}
 .card .more::after{content:" ] >>"}
@@ -249,18 +257,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .card-movie{--accent:var(--violet)}
 .card-gemini{--accent:var(--magenta)}
 .card-countdown{--accent:var(--gold)}
-.card-tv{--accent:var(--cyan)}
-.card-anime{--accent:#ff7847}
 
-/* 即将上线占位卡：弱化显示、不可点、悬停保持绝对静止 */
-.card-wrap.is-soon{opacity:.48;cursor:default}
-.card-wrap.is-soon .card{border-style:dashed}
-.card-wrap.is-soon .more::after{content:" ]"}
+/* 规划中赛博终端收纳条（替代大面积虚线占位卡，保持首屏紧凑完成度） */
+.pending-bar{margin-top:18px;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px 18px;padding:12px 18px;
+  background:rgba(10,14,24,.54);
+  border:1px dashed rgba(0,240,255,.24);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+  font-size:12.5px;letter-spacing:.1em;color:var(--ink-3)}
+.pending-left{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pending-tag{color:var(--cyan);opacity:.85}
+.pending-items{font-family:var(--font-sans);color:var(--ink-2);opacity:.78;letter-spacing:.04em}
+.pending-status{font-size:11.5px;color:var(--ink-3);text-transform:uppercase}
 
 /* ---------- 页脚 ---------- */
 .foot{border-top:1px solid rgba(0,240,255,.18);color:var(--ink-2);font-size:12.5px;
   letter-spacing:.14em;text-transform:uppercase}
-.foot-inner{max-width:1080px;margin:0 auto;padding:26px 22px 38px;
+.foot-inner{max-width:1080px;margin:0 auto;padding:18px 22px 26px;
   display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 .foot .sys::before{content:"// ";color:var(--magenta)}
 
@@ -312,18 +325,22 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 /* ---------- 移动端 ---------- */
 @media (max-width:734px){
-  .nav-inner{padding:0 14px;gap:14px}
+  .nav-inner{padding:0 14px;gap:10px}
   .nav-status .label{display:none}
   .nav-links{gap:2px}
   .nav-links a{font-size:12.5px;padding:0 6px}
   .cmd-trigger .cmd-label{display:none}
-  .hero{padding:120px 18px 46px}
-  .hero h1{white-space:normal;font-size:clamp(26px,7.6vw,40px);line-height:1.25}
+  .hero{padding:86px 16px 28px}
+  .hero h1{white-space:normal;font-size:clamp(25px,7.2vw,36px);line-height:1.3}
+  .mobile-br{display:block}
   .hero-meta{font-size:11px;gap:8px;padding:6px 10px}
   .hero-meta .desk-only{display:none}
-  .grid{grid-template-columns:1fr;padding:0 16px 76px;gap:16px}
-  .card{min-height:252px;padding:28px 24px 26px}
+  .main-wrap{padding:0 16px 40px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{min-height:186px;padding:22px 20px 20px}
+  .card-head-right{margin-right:12px}
   .card .shortcut{display:none}
+  .pending-bar{font-size:12px;padding:11px 14px}
 }
 
 /* ---------- 尊重减少动态偏好：关故障、脉冲与位移 ---------- */
@@ -347,8 +364,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <nav class="nav-links" aria-label="站内板块">
         <a href="/fund/">理财</a>
         <a href="/movie/">电影</a>
-        <a href="/261225/">Gemini 树</a>
-        <a href="/2027/">倒计时</a>
+        <a href="/261225/">圣诞树</a>
+        <a href="/2027/">2027 倒计时</a>
       </nav>
       <button class="cmd-trigger" id="cmdBtn" type="button" aria-label="打开快捷跳转面板" title="快捷跳转 (/)">
         <span class="cmd-label">CMD</span><kbd>/</kbd>
@@ -359,9 +376,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 <!-- Hero -->
 <section class="hero">
-  <p class="eyebrow">Personal Site</p>
-  <h1><span class="glitch" data-text="个人理财记录、电影，">个人理财记录、电影，</span>与<span class="neon">圣诞树和倒计时</span>。</h1>
-  <p class="lead">个人理财记录、102 部私人电影片单、会发光的 Gemini 圣诞树，以及 2027 星辰跨年倒计时，都收在这里。</p>
+  <p class="eyebrow">GUOJUNCHEN.COM</p>
+  <h1><span class="glitch" data-text="记录生活，">记录生活，</span><br class="mobile-br">也收藏<span class="neon">光影与星辰</span>。</h1>
+  <p class="lead">理财账本、102 部私人影单、星河圣诞树与 2027 跨年倒计时，都收在这里。</p>
   <div class="hero-meta" aria-label="站点状态">
     <span>ONLINE <b>04</b></span>
     <span class="sep" aria-hidden="true">|</span>
@@ -371,73 +388,75 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
 </section>
 
-<!-- 六张板块卡片（4 个已上线整卡可点 + 2 个即将上线占位） -->
-<main class="grid">
-  <div class="card-wrap card-fund reveal" style="--i:0">
-    <a class="card" href="/fund/">
-      <div class="card-head">
-        <p class="kicker">// 01 · Fund</p>
-        <span class="shortcut" aria-hidden="true">1</span>
-      </div>
-      <h2>个人理财记录</h2>
-      <p>每日理财记录：持仓、收益与配置跟踪，打开页面净值自动刷新。</p>
-      <span class="more">进入</span>
-    </a>
-  </div>
-  <div class="card-wrap card-movie reveal" style="--i:1">
-    <a class="card" href="/movie/">
-      <div class="card-head">
-        <p class="kicker">// 02 · Archive</p>
-        <span class="shortcut" aria-hidden="true">2</span>
-      </div>
-      <h2>电影档案</h2>
-      <p>102 部私人片单，按上映时间排列；豆瓣、IMDb、烂番茄三方评分，可筛选搜索、随机抽片。</p>
-      <span class="more">进入</span>
-    </a>
-  </div>
-  <div class="card-wrap card-gemini reveal" style="--i:2">
-    <a class="card" href="/261225/">
-      <div class="card-head">
-        <p class="kicker">// 03 · Gemini Christmas</p>
-        <span class="shortcut" aria-hidden="true">3</span>
-      </div>
-      <h2>Gemini 圣诞树</h2>
-      <p>星河凝翠 · 圣夜繁花，一棵星辰流光与花海环绕的 3D 圣诞树。</p>
-      <span class="more">进入</span>
-    </a>
-  </div>
-  <div class="card-wrap card-countdown reveal" style="--i:3">
-    <a class="card" href="/2027/">
-      <div class="card-head">
-        <p class="kicker">// 04 · 2027 Countdown</p>
-        <span class="shortcut" aria-hidden="true">4</span>
-      </div>
-      <h2>2027 跨年倒计时</h2>
-      <p>星轨鎏年 · 岁序新章，3D 星辰机械钟表、10 秒冲刺盛典与五彩粒子烟花。</p>
-      <span class="more">进入</span>
-    </a>
-  </div>
-  <div class="card-wrap card-tv is-soon reveal" style="--i:4">
-    <div class="card" aria-disabled="true">
-      <div class="card-head">
-        <p class="kicker">// 05 · TV Archive</p>
-      </div>
-      <h2>电视剧档案</h2>
-      <p>国产剧、韩剧、日美剧，追过的剧都收在这里。</p>
-      <span class="more">即将上线</span>
+<!-- 四张核心赛博切角卡片 + 底部赛博规划状态条 -->
+<div class="main-wrap">
+  <main class="grid">
+    <div class="card-wrap card-fund reveal" style="--i:0">
+      <a class="card" href="/fund/">
+        <div class="card-head">
+          <p class="kicker">// 01 · Fund</p>
+          <span class="card-head-right">
+            <span class="badge">净值自动刷新</span>
+            <span class="shortcut" aria-hidden="true">1</span>
+          </span>
+        </div>
+        <h2>个人理财</h2>
+        <p>持仓、收益与资产配置跟踪，打开页面自动同步最新净值。</p>
+        <span class="more">进入账本</span>
+      </a>
     </div>
-  </div>
-  <div class="card-wrap card-anime is-soon reveal" style="--i:5">
-    <div class="card" aria-disabled="true">
-      <div class="card-head">
-        <p class="kicker">// 06 · Anime Archive</p>
-      </div>
-      <h2>动漫档案</h2>
-      <p>看过的番剧清单，都收在这里。</p>
-      <span class="more">即将上线</span>
+    <div class="card-wrap card-movie reveal" style="--i:1">
+      <a class="card" href="/movie/">
+        <div class="card-head">
+          <p class="kicker">// 02 · Archive</p>
+          <span class="card-head-right">
+            <span class="badge">102 部</span>
+            <span class="shortcut" aria-hidden="true">2</span>
+          </span>
+        </div>
+        <h2>电影档案</h2>
+        <p>收藏 102 部私人片单，聚合豆瓣、IMDb、烂番茄三方评分，支持筛选与随机抽片。</p>
+        <span class="more">浏览片单</span>
+      </a>
     </div>
+    <div class="card-wrap card-gemini reveal" style="--i:2">
+      <a class="card" href="/261225/">
+        <div class="card-head">
+          <p class="kicker">// 03 · Christmas</p>
+          <span class="card-head-right">
+            <span class="badge">3D · 声画同步</span>
+            <span class="shortcut" aria-hidden="true">3</span>
+          </span>
+        </div>
+        <h2>星河圣诞树</h2>
+        <p>星河凝翠，圣夜繁花。以 3D 星光粒子与繁花海编织的冬夜圣诞树。</p>
+        <span class="more">点亮圣诞树</span>
+      </a>
+    </div>
+    <div class="card-wrap card-countdown reveal" style="--i:3">
+      <a class="card" href="/2027/">
+        <div class="card-head">
+          <p class="kicker">// 04 · Countdown</p>
+          <span class="card-head-right">
+            <span class="badge" id="countdownBadge">3D 星辰倒计时</span>
+            <span class="shortcut" aria-hidden="true">4</span>
+          </span>
+        </div>
+        <h2>2027 跨年倒计时</h2>
+        <p>星轨鎏年，岁序新章。3D 星辰机械钟表、10 秒冲刺盛典与五彩粒子烟花。</p>
+        <span class="more">开启倒计时</span>
+      </a>
+    </div>
+  </main>
+
+  <div class="pending-bar" aria-label="规划中板块">
+    <span class="pending-left">
+      <span class="pending-tag">// PENDING [02]</span>
+      <span class="pending-items">电视剧档案 · 动漫档案</span>
+    </span>
+    <span class="pending-status">STANDBY · 即将上线</span>
   </div>
-</main>
+</div>
 
 <footer class="foot">
   <div class="foot-inner">
@@ -466,8 +485,20 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 // 标记 JS 可用，渐入动画只在 JS 环境下启用，无 JS 时内容直接可见
 document.documentElement.classList.add('js');
 
-// 页脚年份自动更新
+// 页脚年份与 2027 倒计时实时天数微标签
 document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var badge = document.getElementById('countdownBadge');
+  if (!badge) return;
+  function updateBadge() {
+    var diff = new Date(2027, 0, 1, 0, 0, 0, 0).getTime() - Date.now();
+    if (diff <= 0) { badge.textContent = '2027 · 新年快乐'; return; }
+    var days = Math.floor(diff / 86400000);
+    badge.textContent = days > 0 ? '距 2027 仅余 ' + days + ' 天' : '跨年最后一天';
+  }
+  updateBadge();
+  setInterval(updateBadge, 60000);
+})();
 
 // 1. 卡片滚动交错渐入；完成后切为 .ready 清空入场延迟，确保悬停响应零延迟
 (function () {
@@ -512,9 +543,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // 3. 极简终端快捷跳转面板（/ 或 Ctrl+K 呼出，1-4 快捷直达）
 (function () {
   var routes = [
-    { key: '1', name: '个人理财记录', path: '/fund/', kw: '1 fund licai 理财 基金 持仓' },
-    { key: '2', name: '电影档案', path: '/movie/', kw: '2 movie archive 电影 片单 豆瓣' },
-    { key: '3', name: 'Gemini 圣诞树', path: '/261225/', kw: '3 261225 gemini tree christmas 圣诞树' },
+    { key: '1', name: '个人理财', path: '/fund/', kw: '1 fund licai 理财 基金 持仓 账本' },
+    { key: '2', name: '电影档案', path: '/movie/', kw: '2 movie archive 电影 影单 片单 豆瓣' },
+    { key: '3', name: '星河圣诞树', path: '/261225/', kw: '3 261225 gemini tree christmas 圣诞树 星河' },
     { key: '4', name: '2027 跨年倒计时', path: '/2027/', kw: '4 2027 2026 countdown daojishi 倒计时 跨年 烟花 钟表' }
   ];
   var mask = document.getElementById('cmdMask');
